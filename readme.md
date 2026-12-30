@@ -27,6 +27,25 @@ v2 of my personal website, hosted at [https://alvinteh.me](https://alvinteh.me).
 5. Run `npm run dev` to run the website locally for development/testing.
 6. Run `npm run build` to build the website for production, followed by `npm run preview` to test the aforementioned build locally.
 
+## CI/CD
+
+This project includes a [GitHub Actions workflow](.github/workflows/ci.yml) which runs lint, a production build, and Playwright smoke tests on pushes to `main`. The tested build is saved on GitHub for seven days.
+
+- **Deploy.** When you're ready to publish, open the latest run on `main` whose CI job passed and choose **Review deployments → Approve and deploy**. GitHub publishes the tested build to S3, refreshes the CloudFront cache, and verifies the live site.
+- **Roll back.** Revert the bad commit on `main`, wait for CI to pass, and approve the new deployment.
+
+### GitHub configuration
+
+Enable **Required reviewers** under **Settings → Environments → production** and add the appropriate GitHub users. In addition, restrict production deployments to the `main` branch by setting "Deployment branches and tags" to "Selected branches and tags" and adding `main`.
+
+| Where | Settings |
+| --- | --- |
+| Repository **Actions variables** | `VITE_GOOGLE_MAPS_API_KEY`, `VITE_GOOGLE_MAPS_MAP_ID`, and optionally `VITE_GOOGLE_ANALYTICS_MEASUREMENT_ID` |
+| Repository **Actions secrets** | `FONTAWESOME_PACKAGE_TOKEN` |
+| **production** environment variables | `AWS_REGION`, `AWS_DEPLOY_ROLE_ARN`, `S3_BUCKET`, `CLOUDFRONT_DISTRIBUTION_ID`, `SITE_URL`, and `S3_PREFIX` if the site is served from a bucket prefix |
+
+The deployment job uses [GitHub OIDC](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws) to assume the AWS role.
+
 ## Remarks
 
 - This package uses [Vite](https://vitejs.dev/).
