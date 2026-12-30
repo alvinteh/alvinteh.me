@@ -2,7 +2,7 @@ import { copyFile, mkdir, readdir, stat, rmdir, writeFile } from 'node:fs/promis
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-import sharp from 'sharp';
+import sharp, { type Metadata } from 'sharp';
 import { v4 as uuid } from 'uuid';
 
 import { Album, Image } from '../../routes/Visual/scenes/GalleryScene/types';
@@ -106,7 +106,7 @@ const main = async (
     // Determine aspect ratio of image
     console.log(`Checking aspect ratio of ${orgImageFilename}...`);
     try {
-      const metadata: sharp.Metadata = await sharp(`${cwd}/${sourceImageFolderPath}/${orgImageFilename}`).metadata();
+      const metadata: Metadata = await sharp(`${cwd}/${sourceImageFolderPath}/${orgImageFilename}`).metadata();
 
       if (!metadata.width || !metadata.height) {
         throw new Error(`Could not read image metadata`);

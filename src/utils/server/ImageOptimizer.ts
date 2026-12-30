@@ -2,7 +2,7 @@ import { readdir, rename } from 'node:fs/promises';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
-import sharp from 'sharp';
+import sharp, { type Metadata, type ResizeOptions, type Sharp } from 'sharp';
 
 const round = (n: number, decimalPlaces: number): number => {
   return  Math.trunc(n * Math.pow(10, decimalPlaces)) / Math.pow(10, decimalPlaces);
@@ -23,8 +23,8 @@ const aspectRatios: number[] = [
   round(21/9, decimalPlaces),
 ];
 
-const getAspectRatio = async (image: sharp.Sharp, shouldFixAspectRatios: boolean): Promise<number> => {
-  const metadata: sharp.Metadata = await image.metadata();
+const getAspectRatio = async (image: Sharp, shouldFixAspectRatios: boolean): Promise<number> => {
+  const metadata: Metadata = await image.metadata();
   let aspectRatio = -1;
 
   if (!metadata.width || !metadata.height) {
@@ -80,7 +80,7 @@ const main = async (imageFolderPath: string, shouldFixAspectRatios: boolean): Pr
   // Process each image
   for (const imageFilename of imageFilenames) {
     try {
-      const image: sharp.Sharp = sharp(fullImageFolderPath + imageFilename);
+      const image: Sharp = sharp(fullImageFolderPath + imageFilename);
 
       // Determine aspect ratio of image
       console.log(`Checking aspect ratio of ${imageFilename}...`);
@@ -92,7 +92,7 @@ const main = async (imageFolderPath: string, shouldFixAspectRatios: boolean): Pr
       
       // Resize image and set quality
       console.log(`Optimizing ${imageFilename}...`);
-      const resizeOptions: sharp.ResizeOptions = {};
+      const resizeOptions: ResizeOptions = {};
       resizeOptions[aspectRatio >= 1 ? 'width' : 'height'] = 2560;
       image.resize(resizeOptions);
       image.jpeg({ quality: 80 });
