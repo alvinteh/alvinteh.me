@@ -4,7 +4,7 @@ v2 of my personal website, hosted at [https://alvinteh.me](https://alvinteh.me).
 
 ## Prerequisites
 
-* [Node.js 24.24.0 LTS](https://nodejs.org/en/blog/release/v24.24.0). Use the version in `.nvmrc` for local development and build environments.
+* [Node.js 26.15.1 LTS](https://nodejs.org/en/blog/release/v26.15.1). Use the version in `.nvmrc` for local development and build environments.
 * [Google Maps](https://developers.google.com/maps) API Key and Map ID (see [guide](https://developers.google.com/maps/get-started) on obtaining it)
 * Paid [Font Awesome](https://fontawesome.com/) plan. The Pro version suffices.
 * (Optional) [Google Analytics](https://analytics.google.com) Measurement ID (see [guide](https://support.google.com/analytics/answer/9304153) on obtaining it)
