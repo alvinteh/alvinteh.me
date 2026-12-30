@@ -1,8 +1,9 @@
-name: CI
+name: CI/CD
 
 on:
   push:
     branches: [main]
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -12,6 +13,8 @@ jobs:
     name: Lint, build, and smoke test
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    outputs:
+      site-artifact-id: ${{ steps.upload-site.outputs.artifact-id }}
 
     steps:
       - name: Clone repository
@@ -37,6 +40,10 @@ jobs:
 
       - name: Build
         run: npm run build
+        env:
+          VITE_GOOGLE_MAPS_API_KEY: ${{ vars.VITE_GOOGLE_MAPS_API_KEY }}
+          VITE_GOOGLE_MAPS_MAP_ID: ${{ vars.VITE_GOOGLE_MAPS_MAP_ID }}
+          VITE_GOOGLE_ANALYTICS_MEASUREMENT_ID: ${{ vars.VITE_GOOGLE_ANALYTICS_MEASUREMENT_ID }}
 
       - name: Install Playwright Chromium
         run: npx playwright install --with-deps --only-shell chromium
@@ -51,3 +58,81 @@ jobs:
           name: playwright-test-results
           path: test-results/
           if-no-files-found: ignore
+
+      - name: Save the tested build for deployment and rollback
+        id: upload-site
+        if: github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7
+        with:
+          name: production-site-${{ github.sha }}-${{ github.run_attempt }}
+          path: dist/
+          if-no-files-found: error
+          retention-days: 7
+          compression-level: 0
+
+  deploy:
+    name: Deploy production
+    needs: check
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: ${{ vars.SITE_URL }}
+    concurrency:
+      group: production-deploy
+      cancel-in-progress: false
+    permissions:
+      actions: read
+      contents: read
+      id-token: write
+
+    steps:
+      - name: Verify production approval
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          approved=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" \
+            --jq 'any(.[]; .state == "approved" and any(.environments[]?; .name == "production"))')
+          if [[ "$approved" != 'true' ]]; then
+            echo "::error::Production approval is missing. Configure Required reviewers on the production environment."
+            exit 1
+          fi
+
+      - name: Check out deployment script
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+          sparse-checkout: .github/scripts/deploy-site.sh
+          sparse-checkout-cone-mode: false
+
+      - name: Download the tested build
+        uses: actions/download-artifact@v8
+        with:
+          artifact-ids: ${{ needs.check.outputs.site-artifact-id }}
+          path: dist/
+
+      - name: Confirm this run still targets main
+        shell: bash
+        run: |
+          main_sha=$(git ls-remote --exit-code origin refs/heads/main | cut -f1)
+          if [[ "$main_sha" != "$GITHUB_SHA" ]]; then
+            echo "::error::main moved after this run started. Approve the latest run to deploy."
+            exit 1
+          fi
+
+      - name: Assume AWS deployment role
+        uses: aws-actions/configure-aws-credentials@v6
+        with:
+          role-to-assume: ${{ vars.AWS_DEPLOY_ROLE_ARN }}
+          aws-region: ${{ vars.AWS_REGION }}
+
+      - name: Publish and verify the site
+        shell: bash
+        run: bash .github/scripts/deploy-site.sh
+        env:
+          S3_BUCKET: ${{ vars.S3_BUCKET }}
+          S3_PREFIX: ${{ vars.S3_PREFIX }}
+          CLOUDFRONT_DISTRIBUTION_ID: ${{ vars.CLOUDFRONT_DISTRIBUTION_ID }}
+          SITE_URL: ${{ vars.SITE_URL }}
