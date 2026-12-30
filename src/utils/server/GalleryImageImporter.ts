@@ -1,4 +1,4 @@
-import { copyFile, mkdir, readdir, stat, rmdir, writeFile } from 'node:fs/promises';
+import { copyFile, mkdir, readdir, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname } from 'path';
 import { fileURLToPath } from 'url';
 
@@ -54,7 +54,7 @@ const main = async (
     // We can ignore this linting issue as stat might fail if the folder doesn't exist
     // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
     if (await stat(folder)) {
-      await rmdir(folder, { recursive: true });
+      await rm(folder, { recursive: true });
       await mkdir(folder);
     }
   }
