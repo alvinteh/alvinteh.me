@@ -38,6 +38,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
   const [sceneTitles, setSceneTitles] = useState<string[]>([]);
   const [isScrollPromptEnabled, setIsScrollPromptEnabled] = useState<boolean>(true);
   const [pageObserverName, setPageObserverName] = useState<string>('');
+  const [settledStep, setSettledStep] = useState<string>();
   const { isDialogToggled } = useContext(LayoutContext);
 
   gsap.registerPlugin(Observer);
@@ -101,9 +102,10 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
 
     // Process labels
     flattenLabels(timeline);
+    const sortedLabels = getSortedLabels(timeline);
     // We can ignore the linting error as we set this member
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
-    timeline.data.sortedLabels = getSortedLabels(timeline);
+    timeline.data.sortedLabels = sortedLabels;
 
     const playAnimation = (direction: AnimationDirection): void => {
       const { isAnimationPlaying, sortedLabels, currentLabelIndex } = timeline.data as {
@@ -179,6 +181,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
           timeline.data.isAnimationPlaying = false;
           // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
           timeline.data.currentLabelIndex = sortedLabels.indexOf(targetLabel);
+          setSettledStep(targetLabel);
 
           if (direction === animationDirections.REVERSE) {
             updatePageTitle();
@@ -215,6 +218,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
     });
 
     setPageObserverName(pageObserverName);
+    setSettledStep(sortedLabels[0]);
     setPageTitle(meta.title);
     setPageMeta({ description: meta.description, image: meta.image });
   }, [children, sceneRefs, sceneTimelines]);
@@ -262,7 +266,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
           pageObserverName,
         }}>
         <SiteHeader><Link to="/" state={{ isForcedHomeNavigation: true }}>Alvin Teh</Link></SiteHeader>
-        <ParallaxPageWrapper ref={pageRef}>
+        <ParallaxPageWrapper ref={pageRef} data-testid="scene-page" data-settled-step={settledStep}>
           {children}
           {shouldHaveScrollPrompt && <ScrollPrompt />}
         </ParallaxPageWrapper>

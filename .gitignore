@@ -32,6 +32,9 @@ lerna-debug.log*
 # Ignore dependency folders
 /node_modules
 
+# Ignore test result folders
+/test-results/
+
 # Ignore Vite-managed folders
 dist
 dist-ssr

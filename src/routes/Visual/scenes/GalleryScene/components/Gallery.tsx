@@ -100,6 +100,8 @@ const GalleryImage = ({
   return (
     <ImageWrapper
       data-id={id}
+      data-testid="gallery-image-wrapper"
+      data-caption={image.caption}
       ref={innerRef}
       $aspectRatio={image.aspectRatio}
       $padding={padding}
@@ -109,7 +111,7 @@ const GalleryImage = ({
       onTouchStart={(handleTouchStart)}
       onTouchEnd={handleTouchEnd}
     >
-      <ImageElement $backgroundImage={image.src} />
+      <ImageElement $backgroundImage={image.src} data-testid="gallery-image-element" />
     </ImageWrapper>
   );
 };

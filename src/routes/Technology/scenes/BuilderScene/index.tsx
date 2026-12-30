@@ -797,7 +797,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
 
         <WriteupShowLink ref={writeupShowLinkRef} onClick={handleWriteupShowLinkClick}>Read about My Approach to Tech</WriteupShowLink>
 
-        <WriteupWrapper ref={writeupWrapperRef}>
+        <WriteupWrapper ref={writeupWrapperRef} data-testid="builder-writeup">
           <WriteupPaddedBackground>
             <WriteupHeader>My Approach to Tech</WriteupHeader>
             <WriteupContent>

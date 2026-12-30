@@ -276,6 +276,7 @@ const FineDiningScene = ({ sceneIndex }: SceneProps) => {
       return (
         <Dish
           ref={setDishRef}
+          data-testid="finedining-dish"
           key={dish.restaurant}
           $backgroundImage={dish.image}
         >

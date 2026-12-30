@@ -521,6 +521,7 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
           ref={setWorkRef}
           key={work.id}
           data-id={work.id}
+          data-testid="poetry-work"
           $backgroundImage={work.coverSrc}
           $state={state}
           onClick={(event: React.MouseEvent): void => {
@@ -550,7 +551,7 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
           </Writeup>
         </WriteupWrapper>
         <WorksWrapper>
-          <WorksSlider ref={worksSliderRef} onClick={(): void => { setCurrentWork(undefined); }}>
+          <WorksSlider ref={worksSliderRef} data-testid="poetry-works-slider" onClick={(): void => { setCurrentWork(undefined); }}>
             <Works ref={worksRef} $scrollPosition={worksScrollPosition} $isCollapsed={isReaderActive} >
               {workElements}
             </Works>
@@ -571,7 +572,7 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
           </WorksSlider>
         </WorksWrapper>
         <ReaderWrapper $isActive={isReaderActive}>
-          <Reader ref={readerRef} />
+          <Reader ref={readerRef} data-testid="poetry-reader" />
         </ReaderWrapper>
       </StyledPaddedPageWrapper>
     </Screen>

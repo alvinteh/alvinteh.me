@@ -158,12 +158,15 @@ const FullImageViewer = ({ isActive, galleryImage, galleryItemHeight, galleryRef
         <FullImageViewerElement ref={fullImageViewerRef}>
           <FullImage
             ref={fullImageRef}
+            data-testid="gallery-full-image"
             $width={Math.round(activeImage.aspectRatio * galleryItemHeight)}
             $height={galleryItemHeight}
             $backgroundImage={activeImage.src}
             onClick={handleFullImageClick}
           />
-          <Caption ref={captionRef} onClick={handleFullImageClick}>{activeImage.caption}</Caption>
+          <Caption ref={captionRef} data-testid="gallery-caption" onClick={handleFullImageClick}>
+            {activeImage.caption}
+          </Caption>
           <RelatedImages>
             {relatedImageElements}
           </RelatedImages>
