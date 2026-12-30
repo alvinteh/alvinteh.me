@@ -29,7 +29,10 @@ interface Placemark {
   name: string;
   cuisine: string;
   price: number;
-  position: google.maps.LatLngLiteral;
+  position: {
+    lat: number;
+    lng: number;
+  };
 }
 
 const main = async (mapKmlUrl: string, destinationFilePath: string): Promise<void> => {
