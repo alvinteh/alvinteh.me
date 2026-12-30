@@ -93,8 +93,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
+          # GitHub environment names are case-insensitive, but the API preserves their spelling.
           approved=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/approvals" \
-            --jq 'any(.[]; .state == "approved" and any(.environments[]?; .name == "production"))')
+            --jq 'any(.[]; .state == "approved" and any(.environments[]?; (.name | ascii_downcase) == "production"))')
           if [[ "$approved" != 'true' ]]; then
             echo "::error::Production approval is missing. Configure Required reviewers on the production environment."
             exit 1
