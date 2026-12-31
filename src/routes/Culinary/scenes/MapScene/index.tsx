@@ -96,7 +96,7 @@ const Subscreen3HeaderS2 = styled.span`
 
 const FlexWrapper = styled.div`
   display: flex;
-  min-height: 100%;
+  height: 100%;
 
   @media ${screenSizes.phone} {
     flex-direction: column;
@@ -106,29 +106,28 @@ const FlexWrapper = styled.div`
 const ContentPanel = styled.div`
   box-sizing: border-box;
   padding: 50px 20px;
+  display: flex;
+  flex-direction: column;
+  flex-shrink: 0;
   width: clamp(18rem, 25%, 30rem);
-  min-height: 100%;
+  min-height: 0;
   background: #202020;
 
   @media ${screenSizes.phone} {
     padding: 70px 20px 30px;
     width: 100%;
-    height: 35dvh;
-    min-height: auto;
+    height: max(35%, min(50%, 13rem));
+  }
+
+  @media ${screenSizes.phone} and (max-height: 600px) {
+    padding: 42px 20px 8px;
   }
 `;
 
 const MapPanel = styled.div`
-  flex-grow: 1;
-  width: 75%;
-  min-height: 100%;
-
-  @media ${screenSizes.phone} {
-    flex-grow: 1;
-    width: 100%;
-    height: 65dvh;
-    min-height: auto;
-  }
+  flex: 1;
+  min-width: 0;
+  min-height: 0;
 `;
 
 const MapSubscreenHeader = styled.h3`
@@ -142,6 +141,10 @@ const MapSubscreenHeader = styled.h3`
   @media ${screenSizes.phone} {
     margin-bottom: 1rem;
     font-size: 1.4rem;
+  }
+
+  @media ${screenSizes.phone} and (max-height: 600px) {
+    margin: 0 0 0.5rem;
   }
 
   @media ${screenSizes.desktopM} {
@@ -255,7 +258,7 @@ const MapScene = ({ sceneIndex }: SceneProps) => {
               <MapSubscreenHeader>Explore Culinary Points of Interest</MapSubscreenHeader>
               <PlacePanel places={places} />
             </ContentPanel>
-            <MapPanel>
+            <MapPanel data-native-gestures>
               <APIProvider apiKey={import.meta.env.VITE_GOOGLE_MAPS_API_KEY as string}>
                 <PlaceMap places={places} />
               </APIProvider>

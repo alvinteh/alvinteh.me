@@ -48,10 +48,12 @@ const Places = styled.div`
   border-bottom: solid 1px #ffffff;
   padding: 1rem 0;
   height: 55dvh;
+  min-height: 0;
 
   @media ${screenSizes.phone} {
     padding: 0.1rem 0;
-    height: calc(30dvh - 100px - 2.1rem);
+    flex: 1;
+    height: auto;
   }
 `;
 

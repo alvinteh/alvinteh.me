@@ -207,6 +207,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
     Observer.create({
       id: pageObserverName,
       wheelSpeed: -1,
+      ignore: '[data-native-gestures]',
       onDown: (): void => {
         playAnimation(animationDirections.REVERSE);
       },
