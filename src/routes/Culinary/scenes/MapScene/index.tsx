@@ -162,12 +162,12 @@ const MapScene = ({ sceneIndex }: SceneProps) => {
   const [activePlaceId, setActivePlaceId] = useState('');
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const subscreen1Ref = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const subscreen1HeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const subscreen2Ref = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const subscreen3Ref = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const subscreen3HeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const subscreen1Ref = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const subscreen1HeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const subscreen2Ref = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const subscreen3Ref = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const subscreen3HeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
 
   // Screen animation
   useGSAP((): void => {      

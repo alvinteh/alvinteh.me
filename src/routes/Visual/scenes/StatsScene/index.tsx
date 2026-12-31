@@ -172,17 +172,17 @@ const StatsScene = ({ sceneIndex }: SceneProps) => {
   const { registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const statsWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const countriesVisitedRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const citiesVisitedRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const shotsRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const shotsKeptRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const speciesShotRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const mostShotsRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const storedPhotosRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const mobileShotsRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const faqWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const statsWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const countriesVisitedRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const citiesVisitedRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const shotsRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const shotsKeptRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const speciesShotRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const mostShotsRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const storedPhotosRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const mobileShotsRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const faqWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
   // Screen animation
   useGSAP((): void => {

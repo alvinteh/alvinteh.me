@@ -51,10 +51,10 @@ const GalleryScene = ({ sceneIndex }: SceneProps) => {
   const { registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const galleryWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const startOverlayRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const startHeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const galleryWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const startOverlayRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const startHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
 
   const [isGalleryInteractive, setIsGalleryInteractive] = useState<boolean>(false);
 

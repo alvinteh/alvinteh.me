@@ -181,11 +181,11 @@ const FineDiningScene = ({ sceneIndex }: SceneProps) => {
   const [dishes, setDishes] = useState<Dish[]>([]);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const exploreTextRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const exploreTextRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
   const dishRefs = useRef<HTMLDivElement[]>([]);
   const dishInfoRefs = useRef<HTMLDivElement[]>([]);
-  const closureTextRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const closureTextRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
 
   // Initialize dish data
   useEffect((): void => {
@@ -261,14 +261,16 @@ const FineDiningScene = ({ sceneIndex }: SceneProps) => {
     registerScene(sceneIndex, screenRef, timeline, 'Fine Dining Experiences');
   }, [dishes]);
 
-  const setDishRef = (element: HTMLDivElement): HTMLDivElement => {
-    dishRefs.current[dishRefs.current.length] = element;
-    return element;
+  const setDishRef = (element: HTMLDivElement | null): void => {
+    if (element && !dishRefs.current.includes(element)) {
+      dishRefs.current.push(element);
+    }
   };
 
-  const setDishInfoRef = (element: HTMLDivElement): HTMLDivElement => {
-    dishInfoRefs.current[dishInfoRefs.current.length] = element;
-    return element;
+  const setDishInfoRef = (element: HTMLDivElement | null): void => {
+    if (element && !dishInfoRefs.current.includes(element)) {
+      dishInfoRefs.current.push(element);
+    }
   };
 
   const dishElements: React.ReactNode[] = useMemo((): React.ReactNode[] => {

@@ -68,7 +68,7 @@ const GalleryImage = ({
   onTouchEnd,
 }: {  
   id: string,
-  innerRef: React.RefObject<HTMLDivElement>,
+  innerRef: React.RefObject<HTMLDivElement | null>,
   image: Image,
   height: number,
   padding: number,
@@ -121,8 +121,8 @@ const Gallery = ({ images, itemHeight, isInteractive }: {
   itemHeight: number,
   isInteractive: boolean,
 }) => {
-  const galleryRef =  useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const galleryImageRefs = useRef<React.RefObject<HTMLDivElement>[]>([]);
+  const galleryRef =  useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const galleryImageRefs = useRef<React.RefObject<HTMLDivElement | null>[]>([]);
 
   const [albums, setAlbums] = useState<Record<string, Image[]>>({});
   const [galleryImages, setGalleryImages] = useState<Record<string, GalleryImage>>({});

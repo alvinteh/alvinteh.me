@@ -112,8 +112,8 @@ const LifeScene = ({ sceneIndex }: { sceneIndex: number }) => {
   const { registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const subscreenRefs: React.MutableRefObject<HTMLDivElement[]> = useRef<HTMLDivElement[]>([]);
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const subscreenRefs: React.RefObject<HTMLDivElement[]> = useRef<HTMLDivElement[]>([]);
 
   // Screen animation
   useGSAP((): void => {
@@ -187,9 +187,10 @@ const LifeScene = ({ sceneIndex }: { sceneIndex: number }) => {
     registerScene(sceneIndex, screenRef, timeline, 'Expressions of Life');
   }, []);
 
-  const setSubscreenRef = (element: HTMLDivElement): HTMLDivElement => {
-    subscreenRefs.current[subscreenRefs.current.length] = element;
-    return element;
+  const setSubscreenRef = (element: HTMLDivElement | null): void => {
+    if (element && !subscreenRefs.current.includes(element)) {
+      subscreenRefs.current.push(element);
+    }
   };
 
   return (

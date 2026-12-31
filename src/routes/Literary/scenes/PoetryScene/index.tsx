@@ -282,16 +282,16 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
   const [currentWork, setCurrentWork] = useState<Work>();
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const headerRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const writeupWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const writeupRef = useRef<HTMLParagraphElement>() as React.MutableRefObject<HTMLParagraphElement>;
-  const worksSliderRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const worksRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const headerRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const writeupWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const writeupRef = useRef<HTMLParagraphElement>(undefined) as React.RefObject<HTMLParagraphElement>;
+  const worksSliderRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const worksRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
   const workRefs = useRef<HTMLLIElement[]>([]);
-  const prevButtonRef = useRef<HTMLAnchorElement>() as React.MutableRefObject<HTMLAnchorElement>;
-  const nextButtonRef = useRef<HTMLAnchorElement>() as React.MutableRefObject<HTMLAnchorElement>;
-  const readerRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const prevButtonRef = useRef<HTMLAnchorElement>(undefined) as React.RefObject<HTMLAnchorElement>;
+  const nextButtonRef = useRef<HTMLAnchorElement>(undefined) as React.RefObject<HTMLAnchorElement>;
+  const readerRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
   gsap.registerPlugin(SplitText);
 
@@ -507,9 +507,10 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
     registerScene(sceneIndex, screenRef, timeline, 'Expressions of Life');
   }, [registerScene, sceneIndex, works]);
 
-  const setWorkRef = (element: HTMLLIElement): HTMLLIElement => {
-    workRefs.current[workRefs.current.length] = element;
-    return element;
+  const setWorkRef = (element: HTMLLIElement | null): void => {
+    if (element && !workRefs.current.includes(element)) {
+      workRefs.current.push(element);
+    }
   };
 
   const workElements: React.JSX.Element[] = useMemo((): React.JSX.Element[] => {

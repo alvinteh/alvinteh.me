@@ -32,8 +32,8 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
   shouldHaveScrollPrompt: boolean,
   children: React.ReactNode,
 }) => {
-  const pageRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const [sceneRefs, setSceneRefs] = useState<React.MutableRefObject<HTMLDivElement>[]>([]);
+  const pageRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const [sceneRefs, setSceneRefs] = useState<React.RefObject<HTMLDivElement>[]>([]);
   const [sceneTimelines, setSceneTimelines] = useState<gsap.core.Timeline[]>([]);
   const [sceneTitles, setSceneTitles] = useState<string[]>([]);
   const [isScrollPromptEnabled, setIsScrollPromptEnabled] = useState<boolean>(true);
@@ -73,7 +73,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
 
     // Stitch the timelines
     for (let i = 0; i < sceneTimelines.length; i++) {
-      const nextSceneRef: React.MutableRefObject<HTMLDivElement> = sceneRefs[i + 1];
+      const nextSceneRef: React.RefObject<HTMLDivElement> = sceneRefs[i + 1];
       const sceneTimeline: gsap.core.Timeline = sceneTimelines[i];
 
       timeline.add(sceneTimeline);
@@ -225,12 +225,12 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
  
   const registerScene = useCallback((
     index: number,
-    ref: React.MutableRefObject<HTMLDivElement>,
+    ref: React.RefObject<HTMLDivElement>,
     timeline: gsap.core.Timeline,
     title?: string
   ): void => {
-    setSceneRefs((prevSceneRefs: React.MutableRefObject<HTMLDivElement>[]) => {
-      const newSceneRefs: React.MutableRefObject<HTMLDivElement>[] = prevSceneRefs.slice();
+    setSceneRefs((prevSceneRefs: React.RefObject<HTMLDivElement>[]) => {
+      const newSceneRefs: React.RefObject<HTMLDivElement>[] = prevSceneRefs.slice();
       newSceneRefs[index] = ref;
       return newSceneRefs;
     });

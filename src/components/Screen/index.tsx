@@ -25,7 +25,7 @@ const ScreenElement = styled.div.attrs<ScreenElementAttrs>(({ $backgroundImage }
 `;
 
 const Screen = ({ innerRef, className, children, backgroundImage }: {
-  innerRef?: React.MutableRefObject<HTMLDivElement>,
+  innerRef?: React.RefObject<HTMLDivElement>,
   className?: string,
   children?: React.ReactNode,
   backgroundImage?: string,

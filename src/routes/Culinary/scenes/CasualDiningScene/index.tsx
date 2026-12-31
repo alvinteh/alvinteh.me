@@ -367,13 +367,13 @@ const CasualDiningScene = ({ sceneIndex }: SceneProps) => {
   const [dishes, setDishes] = useState<Dish[]>([]);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const headerS1Ref = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const headerS2Ref = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const headerS3Ref = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const headerS1Ref = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const headerS2Ref = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const headerS3Ref = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
   const dishRefs = useRef<HTMLLIElement[]>([]);
-  const endOverlayRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const endHeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const endOverlayRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const endHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
 
   // Initialize dish data
   useEffect((): void => {
@@ -463,9 +463,10 @@ const CasualDiningScene = ({ sceneIndex }: SceneProps) => {
     registerScene(sceneIndex, screenRef, timeline, 'Casual Dining & Street Food Experiences');
   }, [dishes]);
 
-  const setDishRef = (element: HTMLLIElement): HTMLLIElement => {
-    dishRefs.current[dishRefs.current.length] = element;
-    return element;
+  const setDishRef = (element: HTMLLIElement | null): void => {
+    if (element && !dishRefs.current.includes(element)) {
+      dishRefs.current.push(element);
+    }
   };
 
   const dishElements: React.ReactNode[] = useMemo((): React.ReactNode[] => {

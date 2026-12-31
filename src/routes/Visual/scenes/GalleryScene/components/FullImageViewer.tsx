@@ -110,7 +110,7 @@ const FullImageViewer = ({ isActive, galleryImage, galleryItemHeight, galleryRef
   isActive: boolean,
   galleryImage: GalleryImage | undefined,
   galleryItemHeight: number,
-  galleryRef: React.MutableRefObject<HTMLDivElement>,
+  galleryRef: React.RefObject<HTMLDivElement>,
   relatedImages: Image[],
 }) => {
   const { isDialogToggled, setIsDialogToggled, setDialogContent } = useContext(LayoutContext);
@@ -118,9 +118,9 @@ const FullImageViewer = ({ isActive, galleryImage, galleryItemHeight, galleryRef
   const [isInitialActiveImage, setIsInitialActiveImage] = useState<boolean>(true);
   const [activeImage, setActiveImage] = useState<Image>();
 
-  const fullImageViewerRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const fullImageRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const captionRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const fullImageViewerRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const fullImageRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const captionRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
   const handleFullImageClick = (event: React.MouseEvent): void => {
     event.stopPropagation();

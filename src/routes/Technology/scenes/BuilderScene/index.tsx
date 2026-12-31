@@ -499,26 +499,28 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
   const { pageObserverName, registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const overlayRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const overlayRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
   const startHeaderRefs = useRef<HTMLHeadingElement[]>([]);
-  const splitHeaderStartRef = useRef<HTMLSpanElement>() as React.MutableRefObject<HTMLSpanElement>;
-  const splitHeaderEndRefs = useRef<HTMLHeadingElement[]>([]);
-  const skillsRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
-  const organizationsRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
-  const endHeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const profileLinksRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
-  const writeupShowLinkRef = useRef<HTMLAnchorElement>() as React.MutableRefObject<HTMLAnchorElement>;
-  const writeupWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const splitHeaderStartRef = useRef<HTMLSpanElement>(undefined) as React.RefObject<HTMLSpanElement>;
+  const splitHeaderEndRefs = useRef<HTMLSpanElement[]>([]);
+  const skillsRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
+  const organizationsRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
+  const endHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const profileLinksRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
+  const writeupShowLinkRef = useRef<HTMLAnchorElement>(undefined) as React.RefObject<HTMLAnchorElement>;
+  const writeupWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
-  const setStartHeaderRefs = (element: HTMLHeadingElement): HTMLHeadingElement => {
-    startHeaderRefs.current[startHeaderRefs.current.length] = element;
-    return element;
+  const setStartHeaderRefs = (element: HTMLHeadingElement | null): void => {
+    if (element && !startHeaderRefs.current.includes(element)) {
+      startHeaderRefs.current.push(element);
+    }
   };
 
-  const setSplitHeaderEndRefs = (element: HTMLHeadingElement): HTMLHeadingElement => {
-    splitHeaderEndRefs.current[splitHeaderEndRefs.current.length] = element;
-    return element;
+  const setSplitHeaderEndRefs = (element: HTMLSpanElement | null): void => {
+    if (element && !splitHeaderEndRefs.current.includes(element)) {
+      splitHeaderEndRefs.current.push(element);
+    }
   };
 
   const handleWriteupShowLinkClick = useCallback((): void => {

@@ -91,7 +91,7 @@ const DialogCloseLink = styled.a.attrs<DialogXPositionAttrs>(({ $x }) => ({
 const Dialog = ({ children }: { children: React.ReactNode }) => {
   const { isDialogToggled, setIsDialogToggled } = useContext(LayoutContext);
   const [dialogPositionX, setDialogPositionX] = useState<number>(0);
-  const dialogRef = useRef<HTMLDialogElement>() as React.MutableRefObject<HTMLDialogElement>;
+  const dialogRef = useRef<HTMLDialogElement>(undefined) as React.RefObject<HTMLDialogElement>;
 
   const handleDialogCloseLinkClick = (): void => {
     setIsDialogToggled(false);

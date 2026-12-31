@@ -482,16 +482,16 @@ const CookScene = ({ sceneIndex }: SceneProps) => {
   const [extraDishes, setExtraDishes] = useState<Dish[]>([]);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const header1Ref = useRef<SVGSVGElement>() as React.MutableRefObject<SVGSVGElement>;
-  const header2Ref = useRef<SVGSVGElement>() as React.MutableRefObject<SVGSVGElement>;
-  const header3Ref = useRef<SVGSVGElement>() as React.MutableRefObject<SVGSVGElement>;
-  const header4Ref = useRef<SVGSVGElement>() as React.MutableRefObject<SVGSVGElement>;
-  const faqWrapperRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const dishesRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const header1Ref = useRef<SVGSVGElement>(undefined) as React.RefObject<SVGSVGElement>;
+  const header2Ref = useRef<SVGSVGElement>(undefined) as React.RefObject<SVGSVGElement>;
+  const header3Ref = useRef<SVGSVGElement>(undefined) as React.RefObject<SVGSVGElement>;
+  const header4Ref = useRef<SVGSVGElement>(undefined) as React.RefObject<SVGSVGElement>;
+  const faqWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const dishesRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
   const dishRefs = useRef<HTMLDivElement[]>([]);
   const dishInfoRefs = useRef<HTMLDivElement[]>([]);
-  const extraDishesRef = useRef<HTMLUListElement>() as React.MutableRefObject<HTMLUListElement>;
+  const extraDishesRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
   const extraDishRefs = useRef<HTMLLIElement[]>([]);
 
   gsap.registerPlugin(DrawSVGPlugin);
@@ -667,19 +667,22 @@ const CookScene = ({ sceneIndex }: SceneProps) => {
     registerScene(sceneIndex, screenRef, timeline, 'Cooks & Bakes');
   }, [dishes, extraDishes]);
 
-  const setDishRef = (element: HTMLDivElement): HTMLDivElement => {
-    dishRefs.current[dishRefs.current.length] = element;
-    return element;
+  const setDishRef = (element: HTMLDivElement | null): void => {
+    if (element && !dishRefs.current.includes(element)) {
+      dishRefs.current.push(element);
+    }
   };
 
-  const setDishInfoRef = (element: HTMLDivElement): HTMLDivElement => {
-    dishInfoRefs.current[dishInfoRefs.current.length] = element;
-    return element;
+  const setDishInfoRef = (element: HTMLDivElement | null): void => {
+    if (element && !dishInfoRefs.current.includes(element)) {
+      dishInfoRefs.current.push(element);
+    }
   };
 
-  const setExtraDishRef = (element: HTMLLIElement): HTMLLIElement => {
-    extraDishRefs.current[extraDishRefs.current.length] = element;
-    return element;
+  const setExtraDishRef = (element: HTMLLIElement | null): void => {
+    if (element && !extraDishRefs.current.includes(element)) {
+      extraDishRefs.current.push(element);
+    }
   };
 
   const dishElements: React.ReactNode[] = useMemo((): React.ReactNode[] => {

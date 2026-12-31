@@ -23,8 +23,8 @@ interface Drink {
   ingredients: string;
   bar: string;
   image: string;
-  drinkRef?: React.MutableRefObject<HTMLDivElement>;
-  drinkInfoRef?: React.MutableRefObject<HTMLDivElement>;
+  drinkRef?: React.RefObject<HTMLDivElement>;
+  drinkInfoRef?: React.RefObject<HTMLDivElement>;
 }
 
 interface DrinkAttrs {
@@ -180,8 +180,8 @@ const DrinksScene = ({ sceneIndex }: SceneProps) => {
   const [drinks, setDrinks] = useState<Drink[]>([]);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const headerRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const headerRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
   const drinkRefs = useRef<HTMLDivElement[]>([]);
   const drinkInfoRefs = useRef<HTMLDivElement[]>([]);
 
@@ -233,14 +233,16 @@ const DrinksScene = ({ sceneIndex }: SceneProps) => {
     registerScene(sceneIndex, screenRef, timeline, 'Cocktail Bar Experiences');
   }, [drinks]);
 
-  const setDrinkRef = (element: HTMLDivElement): HTMLDivElement => {
-    drinkRefs.current[drinkRefs.current.length] = element;
-    return element;
+  const setDrinkRef = (element: HTMLDivElement | null): void => {
+    if (element && !drinkRefs.current.includes(element)) {
+      drinkRefs.current.push(element);
+    }
   };
 
-  const setDrinkInfoRef = (element: HTMLDivElement): HTMLDivElement => {
-    drinkInfoRefs.current[drinkInfoRefs.current.length] = element;
-    return element;
+  const setDrinkInfoRef = (element: HTMLDivElement | null): void => {
+    if (element && !drinkInfoRefs.current.includes(element)) {
+      drinkInfoRefs.current.push(element);
+    }
   };
   
   const drinkElements: React.ReactNode[] = useMemo((): React.ReactNode[] => {

@@ -136,13 +136,13 @@ const WorldScene = ({ sceneIndex }: { sceneIndex: number }) => {
   const { registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const startHeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const headerRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const headerStartRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
-  const headerAttributeRefs: React.MutableRefObject<HTMLSpanElement[]> = useRef<HTMLSpanElement[]>([]);
-  const endHeaderRef = useRef<HTMLHeadingElement>() as React.MutableRefObject<HTMLHeadingElement>;
-  const subscreenRefs: React.MutableRefObject<HTMLDivElement[]> = useRef<HTMLDivElement[]>([]);
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const startHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const headerRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const headerStartRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const headerAttributeRefs: React.RefObject<HTMLSpanElement[]> = useRef<HTMLSpanElement[]>([]);
+  const endHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
+  const subscreenRefs: React.RefObject<HTMLDivElement[]> = useRef<HTMLDivElement[]>([]);
 
   // Screen animation
   useGSAP((): void => {
@@ -228,14 +228,16 @@ const WorldScene = ({ sceneIndex }: { sceneIndex: number }) => {
     registerScene(sceneIndex, screenRef, timeline, 'Photos from around the World');
   }, []);
 
-  const setSubscreenRef = (element: HTMLDivElement): HTMLDivElement => {
-    subscreenRefs.current[subscreenRefs.current.length] = element;
-    return element;
+  const setSubscreenRef = (element: HTMLDivElement | null): void => {
+    if (element && !subscreenRefs.current.includes(element)) {
+      subscreenRefs.current.push(element);
+    }
   };
 
-  const setHeaderAttributeRef = (element: HTMLDivElement): HTMLDivElement => {
-    headerAttributeRefs.current[headerAttributeRefs.current.length] = element;
-    return element;
+  const setHeaderAttributeRef = (element: HTMLSpanElement | null): void => {
+    if (element && !headerAttributeRefs.current.includes(element)) {
+      headerAttributeRefs.current.push(element);
+    }
   };
 
   return (

@@ -4,7 +4,7 @@ interface PageContext {
   pageObserverName: string;
   registerScene: (
     index: number,
-    ref: React.MutableRefObject<HTMLDivElement>,
+    ref: React.RefObject<HTMLDivElement>,
     timeline: gsap.core.Timeline,
     title?: string,
   ) => void;

@@ -114,7 +114,7 @@ const TitleScene = ({ sceneIndex }: { sceneIndex: number }) => {
   const { registerScene } = useContext(PageContext);
 
   // Screen refs
-  const screenRef = useRef<HTMLDivElement>() as React.MutableRefObject<HTMLDivElement>;
+  const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
   // Screen animation
   useGSAP((): void => {
