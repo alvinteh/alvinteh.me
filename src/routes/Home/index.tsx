@@ -2,7 +2,7 @@ import { useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import styled, { keyframes } from 'styled-components';
 
-import { cubicBezier, FullPageWrapper, SiteHeader } from '../../components/static';
+import { ActionButton, cubicBezier, FullPageWrapper, SiteHeader } from '../../components/static';
 import { useDispatch, useSelector } from '../../core/hooks';
 import { open } from '../../slices/nav';
 import { setPageMeta, setPageTitle } from '../../utils/PageUtils';
@@ -244,8 +244,9 @@ const SiteDescription = styled.p`
   }
 `;
 
-const DiscoverButton = styled.a`
+const DiscoverButton = styled(ActionButton)`
   display: inline-block;
+  box-sizing: content-box;
   border-radius: 1rem;
   padding: 0.2rem 1.1rem;
   height: 1.6rem;
@@ -256,7 +257,7 @@ const DiscoverButton = styled.a`
   font-weight: 600;
   line-height: 1.6rem;
   text-transform: uppercase;
-  transition: all cubic-bezier(0.525, 0.06, 0.11, 0.995) 400ms;
+  transition: color ${cubicBezier} 400ms, background-color ${cubicBezier} 400ms;
 
   &:hover {
     color: #ffffff;
@@ -328,7 +329,14 @@ const Home = () => {
           <SiteDescription>
             Passionate architect, photographer, cook, writer, traveler, guitarist and gamer among other things.
           </SiteDescription>
-          <DiscoverButton onClick={handleDiscoverButtonClick}>Discover More</DiscoverButton>
+          <DiscoverButton
+            type="button"
+            aria-expanded={isNavOpen}
+            aria-controls="site-navigation"
+            onClick={handleDiscoverButtonClick}
+          >
+            Discover More
+          </DiscoverButton>
         </HeroText>
         <NoticeText>&copy;{(new Date().getFullYear())}</NoticeText>
       </Hero>

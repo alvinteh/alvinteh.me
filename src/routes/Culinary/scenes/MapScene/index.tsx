@@ -161,7 +161,7 @@ places.forEach((place: Place) => { place.id = uuid(); })
 places.sort((a: Place, b: Place): number => { return (a.name < b.name ? -1 : 1); })
 
 const MapScene = ({ sceneIndex }: SceneProps) => {
-  const { registerScene } = useContext(PageContext);
+  const { registerScene, settledStep } = useContext(PageContext);
   const [activePlaceId, setActivePlaceId] = useState('');
 
   // Screen refs
@@ -251,7 +251,7 @@ const MapScene = ({ sceneIndex }: SceneProps) => {
           </Subscreen1Header>
         </Overlay>
       </Subscreen>
-      <Subscreen ref={subscreen2Ref}>
+      <Subscreen ref={subscreen2Ref} inert={settledStep !== `scene-${sceneIndex}-map`}>
         <PlaceMapContext.Provider value={{ activePlaceId, setActivePlaceId }}>
           <FlexWrapper>
             <ContentPanel>

@@ -21,6 +21,16 @@ async function expectDirectRoute(page: Page, path: string, title: string): Promi
   await expectOpeningScene(page, title);
 }
 
+async function expectTabToScrollPrompt(page: Page): Promise<void> {
+  await page.getByRole('link', { name: 'Alvin Teh', exact: true }).focus();
+  await page.keyboard.press('Tab');
+  await expect(page.getByRole('button', { name: 'Scroll Down', exact: true })).toBeFocused();
+
+  const scene = page.getByTestId('scene-page');
+  await expect(scene).toHaveJSProperty('scrollTop', 0);
+  await expect(scene).toHaveAttribute('data-settled-step', firstScene);
+}
+
 async function scrollToStep(page: Page, target: string, direction: 600 | -600 = 600): Promise<void> {
   const scene = page.getByTestId('scene-page');
   await expect(scene).toHaveAttribute('data-settled-step', /^scene-/);
@@ -105,9 +115,14 @@ test.beforeEach(async ({ page, baseURL }) => {
 });
 
 test.describe('Home section', () => {
-  test('Clicking on "Discover More" reveals the navigation menu items', async ({ page }) => {
+  test('Pressing Enter on "Discover More" reveals the navigation menu items', async ({ page }) => {
     await page.goto('/');
-    await page.getByText('Discover More', { exact: true }).click();
+    await page.getByRole('link', { name: 'Alvin Teh', exact: true }).focus();
+    await page.keyboard.press('Tab');
+
+    const discover = page.getByRole('button', { name: 'Discover More' });
+    await expect(discover).toBeFocused();
+    await page.keyboard.press('Enter');
 
     const menu = page.getByRole('navigation');
     await expect(menu).toHaveCSS('opacity', '1');
@@ -125,8 +140,9 @@ test.describe('About section', () => {
 });
 
 test.describe('Culinary section', () => {
-  test('Opens directly', async ({ page }) => {
+  test('Opens directly and tabs to Scroll Down', async ({ page }) => {
     await expectDirectRoute(page, '/culinary', 'Culinary');
+    await expectTabToScrollPrompt(page);
   });
 
   test('Displays a randomly selected dish photo', async ({ page }) => {
@@ -218,28 +234,36 @@ test.describe('Literary section', () => {
 });
 
 test.describe('Technology section', () => {
-  test('Opens directly', async ({ page }) => {
+  test('Opens directly and tabs to Scroll Down', async ({ page }) => {
     await expectDirectRoute(page, '/technology', 'Technology');
+    await expectTabToScrollPrompt(page);
   });
 
-  test('Scrolls to the builder scene, opens the write-up, and returns to the title scene', async ({ page }) => {
+  test('Scrolls to the builder scene, opens the write-up with Space, and returns to the title scene', async ({ page }) => {
     await page.goto('/technology');
     await expectOpeningScene(page, 'Technology');
     await scrollToStep(page, 'scene-1-outro');
 
-    const showWriteup = page.getByText('Read about My Approach to Tech', { exact: true });
+    const showWriteup = page.getByRole('button', { name: 'Read about My Approach to Tech' });
     await expect(showWriteup).toBeInViewport();
     await expect(showWriteup).toHaveCSS('opacity', '1');
-    await showWriteup.click();
-
     const writeup = page.getByTestId('builder-writeup');
+    const writeupLink = writeup.getByRole('link', { name: 'covered by TechCrunch' });
+    await expect(writeup).toHaveJSProperty('inert', true);
+    await showWriteup.press('Space');
+
     const back = writeup.getByText('Back', { exact: true });
+    await expect(writeup).toHaveJSProperty('inert', false);
     await expect(writeup.getByRole('heading', { name: 'My Approach to Tech' })).toBeInViewport();
+    await page.keyboard.press('Tab');
+    await expect(writeupLink).toBeFocused();
     await expect(back).toBeInViewport();
     await back.click();
     await expect(writeup).toHaveCSS('max-height', '0px');
+    await expect(writeup).toHaveJSProperty('inert', true);
 
     await scrollToStep(page, firstScene, -600);
     await expectOpeningScene(page, 'Technology');
+    await expectTabToScrollPrompt(page);
   });
 });

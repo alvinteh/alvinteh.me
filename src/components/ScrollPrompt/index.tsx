@@ -3,7 +3,11 @@ import { Observer } from 'gsap/Observer';
 import { useCallback, useContext } from 'react';
 import styled, { keyframes } from 'styled-components';
 
+import { ActionButton } from '../static';
+
 import ScrollPromptContext from './ScrollPromptContext';
+
+const scrollPromptLabelWidth = '8rem';
 
 const scrollPromptLeftAnimation = keyframes`
   0% {
@@ -58,8 +62,8 @@ const ScrollPromptText = styled.span`
   position: absolute;
   left: 50%;
   top: 0;
-  margin-left: -4rem;
-  width: 8rem;
+  margin-left: calc(${scrollPromptLabelWidth} / -2);
+  width: ${scrollPromptLabelWidth};
   font-weight: 600;
   opacity: 0;
   text-align: center;
@@ -68,7 +72,16 @@ const ScrollPromptText = styled.span`
   user-select: none;
 `;
 
-const ScrollPromptWrapper = styled.span<{ $isVisible: boolean }>`
+const ScrollPromptFocusRing = styled.span`
+  position: absolute;
+  inset-block: 0;
+  left: 50%;
+  width: max(100%, ${scrollPromptLabelWidth});
+  transform: translateX(-50%);
+  pointer-events: none;
+`;
+
+const ScrollPromptButton = styled(ActionButton)`
   display: block;
   position: fixed;
   bottom: 10px;
@@ -76,11 +89,23 @@ const ScrollPromptWrapper = styled.span<{ $isVisible: boolean }>`
   margin-left: -45px;
   width: 90px;
   height: 60px;
-  opacity: ${(props) => { return props.$isVisible ? 1 : 0; }};
   cursor: pointer;
   mix-blend-mode: difference;
-  pointer-events: ${(props) => { return props.$isVisible ? 'auto' : 'none'; }};
   transition: opacity 200ms ease-in-out;
+
+  &:disabled {
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  &:focus-visible {
+    outline: none;
+
+    ${ScrollPromptFocusRing} {
+      outline: 2px solid #80f5f5;
+      outline-offset: 3px;
+    }
+  }
 
   &::before, &&::after {
     display: block;
@@ -103,7 +128,7 @@ const ScrollPromptWrapper = styled.span<{ $isVisible: boolean }>`
     right: 0;
   }
   
-  &:hover {
+  &:hover, &:focus-visible {
     &::before {
       animation: ${scrollPromptLeftAnimation} 2s ease-out infinite;
     }
@@ -133,12 +158,10 @@ const ScrollPrompt = () => {
 
   return (
     <div>
-      <ScrollPromptWrapper
-        onClick={handleClick}
-        $isVisible={isEnabled}
-      >
+      <ScrollPromptButton type="button" disabled={!isEnabled} onClick={handleClick}>
         <ScrollPromptText>Scroll Down</ScrollPromptText>
-      </ScrollPromptWrapper>
+        <ScrollPromptFocusRing aria-hidden="true" />
+      </ScrollPromptButton>
     </div>
   );
 };

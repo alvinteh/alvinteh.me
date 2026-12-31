@@ -3,12 +3,12 @@ import { faGithub, faLinkedin, faStackOverflow } from '@fortawesome/free-brands-
 import { gsap } from 'gsap';
 import { Observer } from 'gsap/Observer';
 import { useGSAP } from '@gsap/react';
-import React, { useCallback, useContext, useRef } from 'react';
+import React, { useCallback, useContext, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 import PageContext from '../../../../components/Page/PageContext';
 import Screen from '../../../../components/Screen';
-import { Overlay, OverlayTypes, PaddedPageWrapper } from '../../../../components/static';
+import { ActionButton, Overlay, OverlayTypes, PaddedPageWrapper } from '../../../../components/static';
 import { animationDurations } from '../../../../utils/AnimationUtils';
 import { randomize } from '../../../../utils/ArrayUtils';
 import { screenSizes } from '../../../../utils/ResponsiveUtils';
@@ -380,7 +380,7 @@ const StyledFontAwesomeIcon = styled(FontAwesomeIcon)`
   margin-right: 10px;
 `;
 
-const WriteupShowLink = styled.a`
+const WriteupShowButton = styled(ActionButton)`
   position: absolute;
   top: 50%;
   left: calc(50% - 10rem);
@@ -393,7 +393,6 @@ const WriteupShowLink = styled.a`
   font-size: 1.3rem;
   font-weight: 700;
   line-height: 1.3rem;
-  list-style: none;
   text-align: center;
   text-transform: uppercase;
 
@@ -497,6 +496,7 @@ const WriteupHideLink = styled.a`
 
 const BuilderScene = ({ sceneIndex }: SceneProps) => {
   const { pageObserverName, registerScene } = useContext(PageContext);
+  const [isWriteupOpen, setIsWriteupOpen] = useState(false);
 
   // Screen refs
   const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
@@ -508,7 +508,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
   const organizationsRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
   const endHeaderRef = useRef<HTMLHeadingElement>(undefined) as React.RefObject<HTMLHeadingElement>;
   const profileLinksRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
-  const writeupShowLinkRef = useRef<HTMLAnchorElement>(undefined) as React.RefObject<HTMLAnchorElement>;
+  const writeupShowButtonRef = useRef<HTMLButtonElement>(undefined) as React.RefObject<HTMLButtonElement>;
   const writeupWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
 
   const setStartHeaderRefs = (element: HTMLHeadingElement | null): void => {
@@ -523,17 +523,21 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
     }
   };
 
-  const handleWriteupShowLinkClick = useCallback((): void => {
+  const handleWriteupShowButtonClick = useCallback((): void => {
     Observer.getById(pageObserverName)?.disable();
     gsap.to(writeupWrapperRef.current, {
       maxHeight: '100dvh',
       ease: 'power1.out',
       duration: animationDurations.XSLOW,
+      onComplete: (): void => {
+        setIsWriteupOpen(true);
+      },
     });
   }, [pageObserverName]);
 
   const handleWriteupHideLinkClick = useCallback((): void => {
     Observer.getById(pageObserverName)?.enable();
+    setIsWriteupOpen(false);
     gsap.to(writeupWrapperRef.current, {
       maxHeight: 0,
       ease: 'power1.out',
@@ -610,7 +614,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
         });
 
         timeline.to(skillsRef.current.children, {
-          opacity: 0,
+          autoAlpha: 0,
           pointerEvents: 'none',
           ease: 'power1.out',
           duration: animationDurations.FAST,
@@ -631,11 +635,11 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
         filteredItemElements = randomize(filteredItemElements) as HTMLLIElement[];
 
         timeline.fromTo(filteredItemElements, {
-          opacity: 0,
+          autoAlpha: 0,
           pointerEvents: 'none',
         },
         { 
-          opacity: 1,
+          autoAlpha: 1,
           pointerEvents: 'auto',
           ease: 'power1.out',
           duration: animationDurations.FAST,
@@ -646,10 +650,10 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
         timeline.set(skillsRef.current, { display: 'none' });
         timeline.set(organizationsRef.current, { display: 'grid' });
         timeline.fromTo(randomize([].slice.call(organizationsRef.current.children)), {
-          opacity: 0,
+          autoAlpha: 0,
         },
         { 
-          opacity: 1,
+          autoAlpha: 1,
           ease: 'power1.out',
           duration: animationDurations.FAST,
           stagger: animationDurations.XXFAST / 2,
@@ -669,7 +673,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
     });
 
     timeline.to(organizationsRef.current.children, {
-      opacity: 0,
+      autoAlpha: 0,
       pointerEvents: 'none',
       ease: 'power1.out',
       duration: animationDurations.MEDIUM,
@@ -677,8 +681,8 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
 
     timeline.from(endHeaderRef.current, invisible);
 
-    timeline.from([profileLinksRef.current.children, writeupShowLinkRef.current], {
-      opacity: 0,
+    timeline.from([profileLinksRef.current.children, writeupShowButtonRef.current], {
+      autoAlpha: 0,
       y: 20,
       duration: animationDurations.FAST,
       ease: 'power1.out',
@@ -797,9 +801,11 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
           <ProfileLink><a href="https://stackoverflow.com/users/889190/alvin-teh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faStackOverflow} />StackOverflow</a></ProfileLink>
         </ProfileLinks>
 
-        <WriteupShowLink ref={writeupShowLinkRef} onClick={handleWriteupShowLinkClick}>Read about My Approach to Tech</WriteupShowLink>
+        <WriteupShowButton type="button" ref={writeupShowButtonRef} onClick={handleWriteupShowButtonClick}>
+          Read about My Approach to Tech
+        </WriteupShowButton>
 
-        <WriteupWrapper ref={writeupWrapperRef} data-testid="builder-writeup">
+        <WriteupWrapper ref={writeupWrapperRef} data-testid="builder-writeup" inert={!isWriteupOpen}>
           <WriteupPaddedBackground>
             <WriteupHeader>My Approach to Tech</WriteupHeader>
             <WriteupContent>

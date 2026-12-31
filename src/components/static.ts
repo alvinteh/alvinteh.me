@@ -16,6 +16,19 @@ const OverlayTypes: Record<OverlayType, OverlayType> = keyMirror({
 const cubicBezier = 'cubic-bezier(0.525, 0.06, 0.11, 0.995)';
 const pageTransitionDuration = 400;
 
+const ActionButton = styled.button`
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+
+  &:focus-visible {
+    outline: 2px solid #80f5f5;
+    outline-offset: 3px;
+  }
+`;
+
 const fadeInAnimation = keyframes`
   0% {
     opacity: 0;
@@ -129,6 +142,7 @@ export {
   fadeInAnimation,
   pageTransitionDuration,
 
+  ActionButton,
   FullPageWrapper,
   PaddedPageWrapper,
   PageWrapper,

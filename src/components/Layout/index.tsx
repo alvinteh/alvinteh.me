@@ -8,7 +8,7 @@ import styled, { createGlobalStyle, keyframes } from 'styled-components';
 
 import { useDispatch, useSelector } from '../../core/hooks';
 import { close, open, toggle } from '../../slices/nav';
-import { cubicBezier, pageTransitionDuration } from '../static';
+import { ActionButton, cubicBezier, pageTransitionDuration } from '../static';
 import { screenSizes } from '../../utils/ResponsiveUtils';
 import { setPageTitle } from '../../utils/PageUtils';
 import { SiteHeader } from '../static';
@@ -90,7 +90,7 @@ const GlobalStyle = createGlobalStyle`
   }
 `;
 
-const MiscLink = styled.a`
+const MiscButton = styled(ActionButton)`
   display: block;
   position: fixed;
   height: 1rem;
@@ -113,11 +113,11 @@ const MiscLink = styled.a`
   }
 `;
 
-const MenuLink = styled(MiscLink)<{ $isNavOpen: boolean, $isPageOpen: boolean }>`
+const MenuButton = styled(MiscButton)<{ $isNavOpen: boolean, $isPageOpen: boolean }>`
   top: 25px;
   left: 50px;
   color: rgba(255, 255, 255, ${(props) => { return (props.$isNavOpen ? 0 : 1); }});
-  transition: all ${cubicBezier} 200ms;
+  transition: color ${cubicBezier} 200ms;
 
   @media ${screenSizes.phone} {
     top: 15px;
@@ -128,6 +128,7 @@ const MenuLink = styled(MiscLink)<{ $isNavOpen: boolean, $isPageOpen: boolean }>
     display: block;
     position: absolute;
     top: 0;
+    left: 0;
     color: #ffffff;
     content: "${(props) => { return (props.$isPageOpen ? 'Back' : 'Close'); }}";
     opacity: ${(props) => { return (props.$isNavOpen ? 1 : 0); }};
@@ -143,7 +144,7 @@ const MenuLink = styled(MiscLink)<{ $isNavOpen: boolean, $isPageOpen: boolean }>
   }
 `;
 
-const ConnectLink = styled(MiscLink)`
+const ConnectButton = styled(MiscButton)`
   top: 25px;
   right: 50px;
 
@@ -502,7 +503,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     });
   }
 
-  const handleMenuLinkClick = (): void => {    
+  const handleMenuButtonClick = (): void => {
     if (isPageOpen) {
       // Redirect to home page
       void navigate('/', { state: { isFromInternalNav: true }});
@@ -520,7 +521,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     setIsDialogToggled(false);
   };
 
-  const handleConnectLinkClick = (): void => {
+  const handleConnectButtonClick = (): void => {
     const dialogContent: React.ReactNode = (
       <ConnectDialog>
         <DialogTitle>Connect with Me</DialogTitle>
@@ -573,6 +574,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
   const currentPageIndex: number = navItemData.findIndex((navItemData: NavItemData) => {
     return navItemData.slug === currentPage;
   });
+  const menuButtonLabel = isNavOpen ? (isPageOpen ? 'Back' : 'Close') : 'Menu';
 
   useEffect((): void => {
     if (isPageOpen && !isNavOpen) {
@@ -594,18 +596,28 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     <LayoutContext.Provider value={{ isDialogToggled: isDialogToggled, setIsDialogToggled, setDialogContent }}>
       <GlobalStyle />
       <Wrapper>
-        <NavWrapper $isNavOpen={isNavOpen} $isPageOpen={isPageOpen || isFromInternalNav}>
+        <NavWrapper inert={!isNavOpen} $isNavOpen={isNavOpen} $isPageOpen={isPageOpen || isFromInternalNav}>
           <StyledSiteHeader $isVisible={isNavOpen && !isPageOpen}>
             <a onClick={handleSiteHeaderClick}>Alvin Teh</a>
           </StyledSiteHeader>
-          <Nav $isNavOpen={isNavOpen}>
+          <Nav id="site-navigation" $isNavOpen={isNavOpen}>
             <NavList $isPageOpen={isPageOpen}>
               {navItems}
             </NavList>
           </Nav>
         </NavWrapper>
-        <MenuLink onClick={handleMenuLinkClick} $isNavOpen={isNavOpen} $isPageOpen={isPageOpen}>Menu</MenuLink>
-        <ConnectLink onClick={handleConnectLinkClick}>Connect</ConnectLink>
+        <MenuButton
+          type="button"
+          aria-label={menuButtonLabel}
+          aria-expanded={isPageOpen ? undefined : isNavOpen}
+          aria-controls={isPageOpen ? undefined : 'site-navigation'}
+          onClick={handleMenuButtonClick}
+          $isNavOpen={isNavOpen}
+          $isPageOpen={isPageOpen}
+        >
+          Menu
+        </MenuButton>
+        <ConnectButton type="button" aria-haspopup="dialog" onClick={handleConnectButtonClick}>Connect</ConnectButton>
         <Main $isPageOpen={isPageOpen} $currentPageIndex={currentPageIndex}>
             {children}
             <Dialog>

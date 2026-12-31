@@ -107,6 +107,12 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
     // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
     timeline.data.sortedLabels = sortedLabels;
 
+    const setActiveScene = (activeSceneIndex: number): void => {
+      sceneRefs.forEach((sceneRef, index) => {
+        sceneRef.current.inert = index !== activeSceneIndex;
+      });
+    };
+
     const playAnimation = (direction: AnimationDirection): void => {
       const { isAnimationPlaying, sortedLabels, currentLabelIndex } = timeline.data as {
         isAnimationPlaying: boolean;
@@ -156,11 +162,11 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
         }
       }
 
-      const updatePageTitle = (): void => {
-        const currentLabel: string = sortedLabels[currentLabelIndex];
-        const currentSceneIndex: number = Number.parseInt(currentLabel.split('-')[1], 10);
-        const targetSceneIndex: number = Number.parseInt(targetLabel.split('-')[1], 10);
+      const currentLabel = sortedLabels[currentLabelIndex];
+      const currentSceneIndex = Number.parseInt(currentLabel.split('-')[1], 10);
+      const targetSceneIndex = Number.parseInt(targetLabel.split('-')[1], 10);
 
+      const updatePageTitle = (): void => {
         if (currentSceneIndex !== targetSceneIndex) {
           const targetSceneTitle = sceneTitles[targetSceneIndex];
           setPageTitle(targetSceneTitle ? `${targetSceneTitle} | ${meta.title}` : meta.title);
@@ -169,6 +175,10 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
       
       timeline.tweenTo(timeline.labels[targetLabel], {
         onStart: (): void => {
+          if (currentSceneIndex !== targetSceneIndex) {
+            setActiveScene(-1);
+          }
+
           if (direction === animationDirections.FORWARD) {
             updatePageTitle();
           }
@@ -181,6 +191,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
           timeline.data.isAnimationPlaying = false;
           // eslint-disable-next-line @typescript-eslint/no-unsafe-member-access
           timeline.data.currentLabelIndex = sortedLabels.indexOf(targetLabel);
+          setActiveScene(targetSceneIndex);
           setSettledStep(targetLabel);
 
           if (direction === animationDirections.REVERSE) {
@@ -219,6 +230,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
     });
 
     setPageObserverName(pageObserverName);
+    setActiveScene(Number.parseInt(sortedLabels[0].split('-')[1], 10));
     setSettledStep(sortedLabels[0]);
     setPageTitle(meta.title);
     setPageMeta({ description: meta.description, image: meta.image });
@@ -260,7 +272,7 @@ const Page = ({ meta, shouldHaveScrollPrompt, children }: {
   }, [isDialogToggled, pageObserverName]);
 
   return (
-    <PageContext.Provider value={{ pageObserverName, registerScene }}>
+    <PageContext.Provider value={{ pageObserverName, registerScene, settledStep }}>
       <ScrollPromptContext.Provider value={{
           isEnabled: isScrollPromptEnabled,
           setIsEnabled: setIsScrollPromptEnabled,

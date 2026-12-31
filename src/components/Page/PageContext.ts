@@ -2,6 +2,7 @@ import { createContext } from 'react';
 
 interface PageContext {
   pageObserverName: string;
+  settledStep?: string;
   registerScene: (
     index: number,
     ref: React.RefObject<HTMLDivElement>,
