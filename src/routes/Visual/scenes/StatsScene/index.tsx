@@ -238,27 +238,27 @@ const StatsScene = ({ sceneIndex }: SceneProps) => {
 
   return (
     <StyledScreen innerRef={screenRef} backgroundImage={SceneBackground}>
-      {/* Stats last updated on 2025-03-30, excludes shots from Luang Prabang trip onwards */}
+      {/* Stats last updated on 2026-12-31, excludes shots from Luang Prabang trip onwards */}
       <StatsWrapper ref={statsWrapperRef}>
         <Header>Photos by the numbers</Header>
         <Stats>
           <Stat>
-            {/* Obtained from records on Countries Been app */}
-            <StatValue ref={countriesVisitedRef}>64</StatValue>
-            <StatType>Countries Visited</StatType>
+            {/* Obtained from records on Been app */}
+            <StatValue ref={countriesVisitedRef}>82</StatValue>
+            <StatType>Territories Visited</StatType>
           </Stat>
           <Stat>
-            {/* Obtained from records on Countries Been app */}
-            <StatValue ref={citiesVisitedRef}>188</StatValue>
+            {/* Obtained from records on Been app */}
+            <StatValue ref={citiesVisitedRef}>165</StatValue>
             <StatType>Cities Visited</StatType>
           </Stat>
           <Stat>
-            {/* Estimate based off 30+k from Africa trip, 20+k from Torres del Paine + Antarctica trip */}
-            <StatValue><span ref={shotsRef}>75</span>k+</StatValue>
+            {/* Estimate based on 30+k from Africa trip, 20+k from Torres del Paine + Antarctica trip, 3k+ Hawaii trip, 1k+ Scotland trip, 2k+ Nepal trip */}
+            <StatValue><span ref={shotsRef}>81</span>k+</StatValue>
             <StatType>Shutter Count</StatType>
           </Stat>
           <Stat>
-            {/* Obtained from S3 count of CR2/CR3 files */}
+            {/* Obtained from S3 count of CR2/CR3 files, excludes unprocessed photos from Hawaii trip onwards */}
             <StatValue><span ref={shotsKeptRef}>3798</span>+</StatValue>
             <StatType>Shots Kept</StatType>
           </Stat>
@@ -273,13 +273,13 @@ const StatsScene = ({ sceneIndex }: SceneProps) => {
             <StatType>Most Shots in 1 Day</StatType>
           </Stat>
           <Stat>
-            {/* 32 GB * 10 cards + 64 GB * 15 cards + 128 GB * 4 cards*/}
-            <StatValue><span ref={storedPhotosRef}>1.8</span>TB+</StatValue>
+            {/* 32 GB * 10 cards + 64 GB * 15 cards + 128 GB * 7 cards*/}
+            <StatValue><span ref={storedPhotosRef}>2.1</span>TB+</StatValue>
             <StatType>Stored Photos</StatType>
           </Stat>
           <Stat>
-            {/* Obtained from lightroom.adobe.com; all photos included */}
-            <StatValue ref={mobileShotsRef}>2368</StatValue>
+            {/* Obtained from lightroom.adobe.com; all imported photos included, all non-imported photos excluded */}
+            <StatValue ref={mobileShotsRef}>2813</StatValue>
             <StatType>Mobile Shots</StatType>
           </Stat>
         </Stats>
@@ -316,7 +316,7 @@ const StatsScene = ({ sceneIndex }: SceneProps) => {
               What other destinations are on your travel bucket list?
             </FaqHeader>
             <FaqContent>
-              In no particular order, Iceland, Eastern Europe (from the Baltic Sea to the Black Sea), Nepal, Bhutan,
+              In no particular order, Iceland, Eastern Europe (from the Baltic Sea to the Black Sea), Nepal (again), Bhutan,
               Morocco, Türkiye, Lofoten, the Galapagos Islandsm and Greece. I am also likely to make another trip to New
               Zealand (my previous trip was marred by poor weather and other mishaps).
             </FaqContent>
