@@ -1,11 +1,11 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { memo, useContext, useEffect, useState } from 'react';
+import { memo, useContext, useEffect, useMemo, useState } from 'react';
 import { List, useListRef, type RowComponentProps } from 'react-window';
 import styled from 'styled-components';
 
 import Select from '../../../../../components/Select';
 import { Option } from '../../../../../components/Select/types';
-import cuisineMarkerStyleMap, { MarkerStyle } from '../data/map-icon-data';
+import getCuisineMarkerStyle, { MarkerStyle } from '../data/map-icon-data';
 import { screenSizes } from '../../../../../utils/ResponsiveUtils';
 import type { Place } from '../types';
 import PlaceMapContext from './PlaceMapContext';
@@ -119,13 +119,6 @@ const PlaceCount = styled.div`
   text-align: right;
 `;
 
-const cuisineOptions: Option[] = Object.keys(cuisineMarkerStyleMap).map((cuisine: string): Option => {
-  return {
-    label: cuisine,
-    value: cuisine,
-  };
-});
-
 const priceOptions: Option[] = [1, 2, 3, 4, 5].map((value: number): Option => {
   return {
     label: '$'.repeat(value), 
@@ -153,7 +146,7 @@ function PlaceItem({ ariaAttributes, index, places, style }: RowComponentProps<{
     }
   }, [activePlaceId, place.id]);
 
-  const markerStyle: MarkerStyle = cuisineMarkerStyleMap[place.cuisine];
+  const markerStyle: MarkerStyle = getCuisineMarkerStyle(place.cuisine);
 
   return (
     <Place {...ariaAttributes} $isActive={isActive} style={style} onClick={():void => { handleClick(); }}>
@@ -170,6 +163,9 @@ const PlacePanel = memo(function PlacePanel({ places }: { places: Place[] }) {
   const [priceFilter, setPriceFilter] = useState(-1);
   const [filteredPlaces, setFilteredPlaces] = useState(places);
   const placesRef = useListRef(null);
+  const cuisineOptions = useMemo(() => [...new Set(places.map(({ cuisine }) => cuisine))]
+    .sort((a, b) => a.localeCompare(b))
+    .map((cuisine): Option => ({ label: cuisine, value: cuisine })), [places]);
 
   const handleCuisineFilterChange = (e: React.ChangeEvent<HTMLSelectElement>): void => {
     setCuisineFilter(e.target.value);

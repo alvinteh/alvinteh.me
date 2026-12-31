@@ -156,7 +156,7 @@ const MapSubscreenHeader = styled.h3`
   }
 `;
 
-const places: Place[] = (rawPlaces as unknown) as Place[];
+const places: Place[] = rawPlaces;
 places.forEach((place: Place) => { place.id = uuid(); })
 places.sort((a: Place, b: Place): number => { return (a.name < b.name ? -1 : 1); })
 

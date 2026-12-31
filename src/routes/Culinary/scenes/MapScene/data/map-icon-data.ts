@@ -366,5 +366,13 @@ const cuisineMarkerStyleMap: Record<string, MarkerStyle> = {
   }
 })();
 
+const getCuisineMarkerStyle = (cuisine: string): MarkerStyle => {
+  if (Object.prototype.hasOwnProperty.call(cuisineMarkerStyleMap, cuisine)) {
+    return cuisineMarkerStyleMap[cuisine];
+  }
+
+  return { backgroundColor: '#505050', icon: faForkKnife };
+};
+
 export type { MarkerStyle };
-export default cuisineMarkerStyleMap;
+export default getCuisineMarkerStyle;

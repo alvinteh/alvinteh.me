@@ -4,7 +4,7 @@ import styled from 'styled-components';
 import { AdvancedMarker, InfoWindow, useAdvancedMarkerRef } from '@vis.gl/react-google-maps';
 
 import { Place } from '../types';
-import cuisineMarkerStyleMap, { MarkerStyle } from '../data/map-icon-data';
+import getCuisineMarkerStyle, { MarkerStyle } from '../data/map-icon-data';
 import PlaceMapContext from './PlaceMapContext';
 
 interface MarkerBackgroundAttrs {
@@ -69,7 +69,7 @@ const PlaceMarker = ({ place }: { place: Place }) => {
   const { activePlaceId, setActivePlaceId } = useContext(PlaceMapContext);
   const [markerRef, markerElement] = useAdvancedMarkerRef();
 
-  const markerStyle: MarkerStyle = cuisineMarkerStyleMap[place.cuisine];
+  const markerStyle: MarkerStyle = getCuisineMarkerStyle(place.cuisine);
   const googleMapsUrl = `https://www.google.com/maps/search/${place.name}/` 
     + `@${place.position.lat},${place.position.lng},15z`;
 
