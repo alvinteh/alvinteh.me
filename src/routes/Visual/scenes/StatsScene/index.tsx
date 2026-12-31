@@ -199,9 +199,7 @@ const StatsScene = ({ sceneIndex }: SceneProps) => {
           // @ts-expect-error:next-line
           // eslint-disable-next-line @typescript-eslint/no-unsafe-call, @typescript-eslint/no-unsafe-member-access
           const element: HTMLSpanElement = this.targets()[0] as HTMLSpanElement;
-          // We can ignore the linting error as the element will have text
-          // eslint-disable-next-line @typescript-eslint/no-non-null-assertion
-          element.innerHTML = Math.ceil(Number.parseInt(element.textContent!, 10)).toLocaleString();
+          element.innerHTML = Math.ceil(Number.parseInt(element.textContent, 10)).toLocaleString();
         },
       },
     };

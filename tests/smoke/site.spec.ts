@@ -202,7 +202,7 @@ test.describe('Literary section', () => {
 
     const renderedMarkdown = new MarkdownIt().render(await response.text());
     const expectedText = await page.evaluate((html) => (
-      new DOMParser().parseFromString(html, 'text/html').body.textContent?.trim() ?? ''
+      new DOMParser().parseFromString(html, 'text/html').body.textContent.trim()
     ), renderedMarkdown);
     expect(expectedText, 'Expected nonempty text in ' + source).not.toBe('');
 
