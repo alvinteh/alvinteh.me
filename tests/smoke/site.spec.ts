@@ -115,6 +115,25 @@ test.beforeEach(async ({ page, baseURL }) => {
 });
 
 test.describe('Home section', () => {
+  test('Connect moves focus into the dialog and Escape returns it to Connect', async ({ page }) => {
+    await page.goto('/');
+    const connect = page.getByRole('button', { name: 'Connect', exact: true });
+    await connect.press('Enter');
+
+    const dialog = page.getByRole('dialog');
+    const close = dialog.getByRole('button', { name: 'Close', exact: true });
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Escape');
+    await expect(dialog).toBeHidden();
+    await expect(connect).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(close).toBeFocused();
+    await page.keyboard.press('Enter');
+    await expect(dialog).toBeHidden();
+    await expect(connect).toBeFocused();
+  });
+
   test('Pressing Enter on "Discover More" reveals the navigation menu items', async ({ page }) => {
     await page.goto('/');
     await page.getByRole('link', { name: 'Alvin Teh', exact: true }).focus();
@@ -160,7 +179,7 @@ test.describe('Visual section', () => {
     await expectDirectRoute(page, '/visual', 'Visual');
   });
 
-  test('Opens the selected gallery photo and closes the viewer', async ({ page }) => {
+  test('Opens the selected gallery photo and closes the viewer with Escape', async ({ page }) => {
     await page.goto('/visual');
     await scrollToStep(page, 'scene-2-intro');
 
@@ -179,7 +198,8 @@ test.describe('Visual section', () => {
       await expect(viewer.getByTestId('gallery-caption')).toHaveText(caption);
     }
 
-    await viewer.getByText('Close', { exact: true }).click();
+    await expect(viewer.getByRole('button', { name: 'Close', exact: true })).toBeFocused();
+    await page.keyboard.press('Escape');
     await expect(viewer).toBeHidden();
     await expect(await waitForClickableItem(tiles)).toBeInViewport();
   });
@@ -239,7 +259,7 @@ test.describe('Technology section', () => {
     await expectTabToScrollPrompt(page);
   });
 
-  test('Scrolls to the builder scene, opens the write-up with Space, and returns to the title scene', async ({ page }) => {
+  test('Opens the Builder write-up, restores focus on close, and returns to the title scene', async ({ page }) => {
     await page.goto('/technology');
     await expectOpeningScene(page, 'Technology');
     await scrollToStep(page, 'scene-1-outro');
@@ -252,15 +272,22 @@ test.describe('Technology section', () => {
     await expect(writeup).toHaveJSProperty('inert', true);
     await showWriteup.press('Space');
 
-    const back = writeup.getByText('Back', { exact: true });
+    const heading = writeup.getByRole('heading', { name: 'My Approach to Tech' });
+    const back = writeup.getByRole('button', { name: 'Back', exact: true });
     await expect(writeup).toHaveJSProperty('inert', false);
-    await expect(writeup.getByRole('heading', { name: 'My Approach to Tech' })).toBeInViewport();
+    await expect(heading).toBeFocused();
+    await expect(heading).toBeInViewport();
     await page.keyboard.press('Tab');
     await expect(writeupLink).toBeFocused();
-    await expect(back).toBeInViewport();
-    await back.click();
+    await page.keyboard.press('Escape');
     await expect(writeup).toHaveCSS('max-height', '0px');
     await expect(writeup).toHaveJSProperty('inert', true);
+    await expect(showWriteup).toBeFocused();
+
+    await page.keyboard.press('Enter');
+    await expect(heading).toBeFocused();
+    await back.press('Enter');
+    await expect(showWriteup).toBeFocused();
 
     await scrollToStep(page, firstScene, -600);
     await expectOpeningScene(page, 'Technology');

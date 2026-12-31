@@ -429,19 +429,16 @@ const DialogContent = styled.div`
   line-height: 1.5rem;
 `;
 
-const DialogButton = styled.button`
+const DialogButton = styled(ActionButton)`
   display: block;
   margin: 10px 0;
-  border: none;
   padding: 5px 20px;
   float: right;
-  background: none;
   color: #ffffff;
   cursor: pointer;
   font-family: "Barlow Condensed", sans-serif;
   font-size: 1.25rem;
   line-height: 1.1rem;
-  outline: none;
   text-transform: uppercase;
 
   &:hover {
@@ -521,7 +518,8 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
     setIsDialogToggled(false);
   };
 
-  const handleConnectButtonClick = (): void => {
+  const handleConnectButtonClick = (event: React.MouseEvent<HTMLButtonElement>): void => {
+    event.currentTarget.focus({ preventScroll: true });
     const dialogContent: React.ReactNode = (
       <ConnectDialog>
         <DialogTitle>Connect with Me</DialogTitle>
@@ -535,7 +533,7 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
             <ProfileLink><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#64;&#97;&#108;&#118;&#105;&#110;&#116;&#101;&#104;&#46;&#109;&#101;"><StyledFontAwesomeIcon icon={faEnvelope} />Email</a></ProfileLink>
           </ProfileLinks>
         </DialogContent>
-        <DialogButton onClick={handleConnectDialogButtonClick}>Return</DialogButton>
+        <DialogButton type="button" onClick={handleConnectDialogButtonClick}>Return</DialogButton>
       </ConnectDialog>
     );
 

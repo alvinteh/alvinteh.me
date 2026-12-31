@@ -3,7 +3,7 @@ import { faGithub, faLinkedin, faStackOverflow } from '@fortawesome/free-brands-
 import { gsap } from 'gsap';
 import { Observer } from 'gsap/Observer';
 import { useGSAP } from '@gsap/react';
-import React, { useCallback, useContext, useRef, useState } from 'react';
+import React, { useContext, useId, useLayoutEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
 import PageContext from '../../../../components/Page/PageContext';
@@ -476,9 +476,10 @@ const WriteupContent = styled.div`
   }
 `;
 
-const WriteupHideLink = styled.a`
+const WriteupBackButton = styled(ActionButton)`
   display: block;
   margin: 2rem auto 0;
+  width: 100%;
   max-width: 60rem;
   color: #ffffff;
   cursor: pointer;
@@ -496,7 +497,10 @@ const WriteupHideLink = styled.a`
 
 const BuilderScene = ({ sceneIndex }: SceneProps) => {
   const { pageObserverName, registerScene } = useContext(PageContext);
-  const [isWriteupOpen, setIsWriteupOpen] = useState(false);
+  const [writeupState, setWriteupState] = useState<'closed' | 'opening' | 'open'>('closed');
+  const writeupId = useId();
+  const writeupHeadingId = useId();
+  const { contextSafe } = useGSAP();
 
   // Screen refs
   const screenRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
@@ -510,6 +514,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
   const profileLinksRef = useRef<HTMLUListElement>(undefined) as React.RefObject<HTMLUListElement>;
   const writeupShowButtonRef = useRef<HTMLButtonElement>(undefined) as React.RefObject<HTMLButtonElement>;
   const writeupWrapperRef = useRef<HTMLDivElement>(undefined) as React.RefObject<HTMLDivElement>;
+  const writeupHeadingRef = useRef<HTMLHeadingElement>(null);
 
   const setStartHeaderRefs = (element: HTMLHeadingElement | null): void => {
     if (element && !startHeaderRefs.current.includes(element)) {
@@ -523,27 +528,50 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
     }
   };
 
-  const handleWriteupShowButtonClick = useCallback((): void => {
+  const openWriteup = contextSafe((): void => {
+    if (writeupState !== 'closed') {
+      return;
+    }
+
+    setWriteupState('opening');
     Observer.getById(pageObserverName)?.disable();
     gsap.to(writeupWrapperRef.current, {
       maxHeight: '100dvh',
+      overwrite: true,
       ease: 'power1.out',
       duration: animationDurations.XSLOW,
       onComplete: (): void => {
-        setIsWriteupOpen(true);
+        setWriteupState('open');
       },
     });
-  }, [pageObserverName]);
+  });
 
-  const handleWriteupHideLinkClick = useCallback((): void => {
-    Observer.getById(pageObserverName)?.enable();
-    setIsWriteupOpen(false);
+  const closeWriteup = contextSafe((): void => {
+    setWriteupState('closed');
     gsap.to(writeupWrapperRef.current, {
       maxHeight: 0,
+      overwrite: true,
       ease: 'power1.out',
       duration: animationDurations.XSLOW,
+      onComplete: (): void => {
+        Observer.getById(pageObserverName)?.enable();
+        writeupShowButtonRef.current.focus({ preventScroll: true });
+      },
     });
-  }, [pageObserverName]);
+  });
+
+  const handleWriteupKeyDown = (event: React.KeyboardEvent): void => {
+    if (event.key === 'Escape' && writeupState !== 'closed') {
+      event.preventDefault();
+      closeWriteup();
+    }
+  };
+
+  useLayoutEffect(() => {
+    if (writeupState === 'open') {
+      writeupHeadingRef.current?.focus({ preventScroll: true });
+    }
+  }, [writeupState]);
 
   // Screen animation
   useGSAP((): void => {
@@ -699,7 +727,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
 
   return (
     <Screen innerRef={screenRef} backgroundImage={SceneBackground}>
-      <StyledOverlay ref={overlayRef} $type={OverlayTypes.NORMAL}>
+      <StyledOverlay ref={overlayRef} $type={OverlayTypes.NORMAL} onKeyDown={handleWriteupKeyDown}>
         <CentralizedHeader ref={setStartHeaderRefs}>Technology enables us to build many things</CentralizedHeader>
         <CentralizedHeader ref={setStartHeaderRefs}>And there are thousands of builders out there</CentralizedHeader>
         <CentralizedHeader ref={setStartHeaderRefs}>But what type of builder are you looking for?</CentralizedHeader>
@@ -801,13 +829,28 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
           <ProfileLink><a href="https://stackoverflow.com/users/889190/alvin-teh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faStackOverflow} />StackOverflow</a></ProfileLink>
         </ProfileLinks>
 
-        <WriteupShowButton type="button" ref={writeupShowButtonRef} onClick={handleWriteupShowButtonClick}>
+        <WriteupShowButton
+          type="button"
+          ref={writeupShowButtonRef}
+          aria-expanded={writeupState !== 'closed'}
+          aria-controls={writeupId}
+          onClick={openWriteup}
+        >
           Read about My Approach to Tech
         </WriteupShowButton>
 
-        <WriteupWrapper ref={writeupWrapperRef} data-testid="builder-writeup" inert={!isWriteupOpen}>
+        <WriteupWrapper
+          id={writeupId}
+          role="region"
+          aria-labelledby={writeupHeadingId}
+          ref={writeupWrapperRef}
+          data-testid="builder-writeup"
+          inert={writeupState !== 'open'}
+        >
           <WriteupPaddedBackground>
-            <WriteupHeader>My Approach to Tech</WriteupHeader>
+            <WriteupHeader id={writeupHeadingId} ref={writeupHeadingRef} tabIndex={-1}>
+              My Approach to Tech
+            </WriteupHeader>
             <WriteupContent>
               I am an entrepreneurial technologist with a passion for crafting digital products and platforms that
               deliver an impact. I achieve this by harnessing a unique blend of product thinking, business acumen
@@ -829,7 +872,7 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
               scale systems, leading product design activities, managing the delivery of multi-million dollar programs,
               establishing processes or collaborating on opportunities, I am at home.
             </WriteupContent>
-            <WriteupHideLink onClick={handleWriteupHideLinkClick}>Back</WriteupHideLink>
+            <WriteupBackButton type="button" onClick={closeWriteup}>Back</WriteupBackButton>
           </WriteupPaddedBackground>
         </WriteupWrapper>
       </StyledOverlay>

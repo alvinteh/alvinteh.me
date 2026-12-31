@@ -1,7 +1,7 @@
 import React, { useContext, useEffect, useRef, useState } from 'react';
 import styled from 'styled-components';
 
-import { cubicBezier, fadeInAnimation } from '../static';
+import { ActionButton, cubicBezier, fadeInAnimation } from '../static';
 import { animationDurations } from '../../utils/AnimationUtils';
 import { screenSizes } from '../../utils/ResponsiveUtils';
 import LayoutContext from './LayoutContext';
@@ -57,7 +57,7 @@ const DialogContent = styled.div`
   overflow: hidden;
 `;
 
-const DialogCloseLink = styled.a.attrs<DialogXPositionAttrs>(({ $x }) => ({
+const DialogCloseButton = styled(ActionButton).attrs<DialogXPositionAttrs>(({ $x }) => ({
   style: {
     transform: `translate3d(-${$x}px, 0, 0)`,
   }
@@ -76,7 +76,7 @@ const DialogCloseLink = styled.a.attrs<DialogXPositionAttrs>(({ $x }) => ({
   text-transform: uppercase;
   user-select: none;
   z-index: 99;
-  transition: all ${cubicBezier} ${animationDurations.XFAST}s;
+  transition: color ${cubicBezier} ${animationDurations.XFAST}s;
 
   &:hover {
     color: rgba(128, 128, 128, 1);
@@ -93,17 +93,23 @@ const Dialog = ({ children }: { children: React.ReactNode }) => {
   const [dialogPositionX, setDialogPositionX] = useState<number>(0);
   const dialogRef = useRef<HTMLDialogElement>(undefined) as React.RefObject<HTMLDialogElement>;
 
-  const handleDialogCloseLinkClick = (): void => {
+  const handleDialogCloseButtonClick = (): void => {
     setIsDialogToggled(false);
-  }
+  };
+
+  const handleDialogClose = (): void => {
+    if (!dialogRef.current.open) {
+      setIsDialogToggled(false);
+    }
+  };
 
   useEffect(() => {
     const dialogElement: HTMLDialogElement = dialogRef.current;
     
-    if (isDialogToggled) {
+    if (isDialogToggled && !dialogElement.open) {
       dialogElement.showModal();
     }
-    else {
+    else if (!isDialogToggled && dialogElement.open) {
       dialogElement.close();
     }
   }, [isDialogToggled]);
@@ -119,11 +125,11 @@ const Dialog = ({ children }: { children: React.ReactNode }) => {
   }, []);
 
   return (
-    <DialogElement ref={dialogRef} $x={dialogPositionX}>
+    <DialogElement ref={dialogRef} $x={dialogPositionX} onClose={handleDialogClose}>
+      <DialogCloseButton type="button" $x={dialogPositionX} onClick={handleDialogCloseButtonClick}>Close</DialogCloseButton>
       <DialogContent>
         {children}
       </DialogContent>
-      <DialogCloseLink $x={dialogPositionX} onClick={handleDialogCloseLinkClick}>Close</DialogCloseLink>
     </DialogElement>
   )
 };
