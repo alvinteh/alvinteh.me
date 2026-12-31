@@ -1,7 +1,6 @@
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { createRef, memo, useContext, useEffect, useState } from 'react';
-import AutoSizer from 'react-virtualized-auto-sizer';
-import { FixedSizeList } from 'react-window';
+import { memo, useContext, useEffect, useState } from 'react';
+import { List, useListRef, type RowComponentProps } from 'react-window';
 import styled from 'styled-components';
 
 import Select from '../../../../../components/Select';
@@ -132,7 +131,8 @@ const priceOptions: Option[] = [1, 2, 3, 4, 5].map((value: number): Option => {
   }
 });
 
-const PlaceItem = memo(function PlaceItem({ place, style }: { place: Place, style: React.CSSProperties }) {
+function PlaceItem({ ariaAttributes, index, places, style }: RowComponentProps<{ places: Place[] }>) {
+  const place = places[index];
   const { activePlaceId, setActivePlaceId } = useContext(PlaceMapContext);
   const [isActive, setIsActive] = useState(false);
 
@@ -154,20 +154,20 @@ const PlaceItem = memo(function PlaceItem({ place, style }: { place: Place, styl
   const markerStyle: MarkerStyle = cuisineMarkerStyleMap[place.cuisine];
 
   return (
-    <Place $isActive={isActive} style={style} onClick={():void => { handleClick(); }}>
+    <Place {...ariaAttributes} $isActive={isActive} style={style} onClick={():void => { handleClick(); }}>
       <PlaceIcon><FontAwesomeIcon icon={markerStyle.icon} fixedWidth /></PlaceIcon>
       <PlaceName>{place.name} <PlaceCuisine>{place.cuisine}</PlaceCuisine></PlaceName> 
       <PlacePrice>{'$'.repeat(place.price)}</PlacePrice>
     </Place>
   )
-});
+}
 
 const PlacePanel = memo(function PlacePanel({ places }: { places: Place[] }) {
   const { activePlaceId } = useContext(PlaceMapContext);
   const [cuisineFilter, setCuisineFilter] = useState('*');
   const [priceFilter, setPriceFilter] = useState(-1);
   const [filteredPlaces, setFilteredPlaces] = useState(places);
-  const placesRef = createRef<FixedSizeList>();
+  const placesRef = useListRef(null);
 
   const handleCuisineFilterChange = (e: React.ChangeEvent<HTMLSelectElement>): void => {
     setCuisineFilter(e.target.value);
@@ -207,7 +207,7 @@ const PlacePanel = memo(function PlacePanel({ places }: { places: Place[] }) {
     const placeIndex: number = filteredPlaces.findIndex((place: Place): boolean => { return place.id === activePlaceId; });
 
     if (placeIndex !== -1) {
-      placesRef.current.scrollToItem(placeIndex, 'center');
+      placesRef.current.scrollToRow({ index: placeIndex, align: 'center' });
     }
   }, [placesRef, filteredPlaces, activePlaceId]);
 
@@ -229,22 +229,16 @@ const PlacePanel = memo(function PlacePanel({ places }: { places: Place[] }) {
         />
       </PlaceFilters>
       <Places>
-        <AutoSizer>
-          {({ width, height }: { width: number, height: number }) => (
-          <FixedSizeList
-              ref={placesRef}
-              itemCount={filteredPlaces.length}
-              itemSize={40}
-              height={height}
-              width={width}
-            >
-              {({ index, style }: { index: number, style: React.CSSProperties }) => {
-                const place: Place = filteredPlaces[index];
-                return <PlaceItem key={place.id} place={place} style={style} />;
-              }}
-            </FixedSizeList> 
-          )}
-        </AutoSizer>
+        <List
+          listRef={placesRef}
+          rowComponent={PlaceItem}
+          rowCount={filteredPlaces.length}
+          rowHeight={40}
+          rowKey={(index, { places }) => places[index].id ?? index}
+          rowProps={{ places: filteredPlaces }}
+          overscanCount={2}
+          style={{ height: '100%', width: '100%' }}
+        />
       </Places>
       <PlaceCount>
         Displaying {filteredPlaces.length} point{filteredPlaces.length === 1 ? '' : 's'} of interest
