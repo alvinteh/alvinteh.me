@@ -130,7 +130,7 @@ const Gallery = ({ images, itemHeight, isInteractive }: {
   const [activeAlbumImages, setActiveAlbumImages] = useState<Image[]>([]);
   const [isDragging, setIsDragging] = useState<boolean>(false);
   const [isAfterDrag, setIsAfterDrag] = useState<boolean>(false);
-  const [draggable, setDraggable] = useState<Draggable>();
+  const [draggable, setDraggable] = useState<ReturnType<typeof Draggable.create>[number]>();
   const { isDialogToggled } = useContext(LayoutContext);
 
   gsap.registerPlugin(Draggable, InertiaPlugin);

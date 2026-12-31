@@ -41,7 +41,7 @@ const GalleryWrapper = styled.div`
   background: #202020;
 `;
 
-const images: Image[] = rawImages as unknown as Image[];
+const images: Image[] = rawImages;
 
 images.forEach((image: Image) => {
   image.src = `/data/gallery/images/${image.src}`;

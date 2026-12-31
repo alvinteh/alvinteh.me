@@ -266,7 +266,7 @@ const NextButton = styled(ButtonBase)`
   }
 `;
 
-const extWorks: Work[] = (rawWorks as unknown) as Work[];
+const extWorks: Work[] = rawWorks;
 
 extWorks.forEach((work: Work) => {
   work.coverSrc = `/data/works/images/${work.coverSrc}`;
@@ -405,7 +405,7 @@ const PoetryScene = ({ sceneIndex }: { sceneIndex: number }) => {
   }, [worksScrollPosition, currentWork]);
 
   useEffect((): void => {
-    const observer: Observer | undefined = Observer.getById(pageObserverName);
+    const observer = Observer.getById(pageObserverName);
 
     if (!observer) {
       return;

@@ -125,8 +125,10 @@ const ScrollPrompt = () => {
   gsap.registerPlugin(Observer);
 
   const handleClick = useCallback((): void => {
-    const observer: Observer = Observer.getById(pageObserverName) as Observer;
-    observer.vars.onUp?.(observer);
+    const observer = Observer.getById(pageObserverName);
+    if (observer) {
+      observer.vars.onUp?.(observer);
+    }
   }, [pageObserverName]);
 
   return (

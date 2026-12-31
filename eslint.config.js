@@ -37,6 +37,8 @@ export default defineConfig(
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
       'react-refresh/only-export-components': ['warn', { allowConstantExport: true }],
+      // Allow explicit annotations for values whose types TypeScript can infer.
+      '@typescript-eslint/no-unnecessary-type-annotations': 'off',
       '@typescript-eslint/restrict-template-expressions': [
         'error',
         {
