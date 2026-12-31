@@ -35,7 +35,7 @@ const main = async (
 
   const albums: Record<string, Album>= {};
   const images: Image[] = [];
-  let orgImageFilenames: string[] = [];
+  let orgImageFilenames: string[];
 
   // Get list of images
   console.log(`Obtaining list of files from ${sourceImageFolderPath}...`);  

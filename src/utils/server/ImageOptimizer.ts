@@ -57,7 +57,7 @@ const getAspectRatio = async (image: Sharp, shouldFixAspectRatios: boolean): Pro
 const main = async (imageFolderPath: string, shouldFixAspectRatios: boolean): Promise<void> => {
   const fullImageFolderPath = `${dirname(fileURLToPath(import.meta.url))}/${imageFolderPath}/`;
 
-  let imageFilenames: string[] = [];
+  let imageFilenames: string[];
 
   // Get list of images
   console.log(`Obtaining list of files from ${fullImageFolderPath}...`);  

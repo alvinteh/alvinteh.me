@@ -37,7 +37,7 @@ interface Placemark {
 
 const main = async (mapKmlUrl: string, destinationFilePath: string): Promise<void> => {
   // Retrieve KML
-  let kml = '';
+  let kml: string;
   
   console.log(`Fetching map data from ${mapKmlUrl}...`);
 
