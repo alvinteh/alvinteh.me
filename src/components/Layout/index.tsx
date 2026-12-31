@@ -529,9 +529,9 @@ const Layout = ({ children }: { children: React.ReactNode }) => {
           <br />
           <br />
           <ProfileLinks>
-            <ProfileLink><a href="https://linkedin.com/in/alteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faLinkedin} fixedWidth />LinkedIn</a></ProfileLink>
-            <ProfileLink><a href="https://github.com/alvinteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faGithub} fixedWidth />GitHub</a></ProfileLink>
-            <ProfileLink><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#64;&#97;&#108;&#118;&#105;&#110;&#116;&#101;&#104;&#46;&#109;&#101;"><StyledFontAwesomeIcon icon={faEnvelope} fixedWidth />Email</a></ProfileLink>
+            <ProfileLink><a href="https://linkedin.com/in/alteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faLinkedin} />LinkedIn</a></ProfileLink>
+            <ProfileLink><a href="https://github.com/alvinteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faGithub} />GitHub</a></ProfileLink>
+            <ProfileLink><a href="&#109;&#97;&#105;&#108;&#116;&#111;&#58;&#105;&#64;&#97;&#108;&#118;&#105;&#110;&#116;&#101;&#104;&#46;&#109;&#101;"><StyledFontAwesomeIcon icon={faEnvelope} />Email</a></ProfileLink>
           </ProfileLinks>
         </DialogContent>
         <DialogButton onClick={handleConnectDialogButtonClick}>Return</DialogButton>

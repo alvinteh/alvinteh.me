@@ -792,9 +792,9 @@ const BuilderScene = ({ sceneIndex }: SceneProps) => {
         </Items>
 
         <ProfileLinks ref={profileLinksRef}>
-          <ProfileLink><a href="https://linkedin.com/in/alteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faLinkedin} fixedWidth />LinkedIn</a></ProfileLink>
-          <ProfileLink><a href="https://github.com/alvinteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faGithub} fixedWidth />GitHub</a></ProfileLink>
-          <ProfileLink><a href="https://stackoverflow.com/users/889190/alvin-teh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faStackOverflow} fixedWidth />StackOverflow</a></ProfileLink>
+          <ProfileLink><a href="https://linkedin.com/in/alteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faLinkedin} />LinkedIn</a></ProfileLink>
+          <ProfileLink><a href="https://github.com/alvinteh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faGithub} />GitHub</a></ProfileLink>
+          <ProfileLink><a href="https://stackoverflow.com/users/889190/alvin-teh" target="_blank" rel="external noreferrer"><StyledFontAwesomeIcon icon={faStackOverflow} />StackOverflow</a></ProfileLink>
         </ProfileLinks>
 
         <WriteupShowLink ref={writeupShowLinkRef} onClick={handleWriteupShowLinkClick}>Read about My Approach to Tech</WriteupShowLink>

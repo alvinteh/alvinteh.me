@@ -155,7 +155,7 @@ function PlaceItem({ ariaAttributes, index, places, style }: RowComponentProps<{
 
   return (
     <Place {...ariaAttributes} $isActive={isActive} style={style} onClick={():void => { handleClick(); }}>
-      <PlaceIcon><FontAwesomeIcon icon={markerStyle.icon} fixedWidth /></PlaceIcon>
+      <PlaceIcon><FontAwesomeIcon icon={markerStyle.icon} /></PlaceIcon>
       <PlaceName>{place.name} <PlaceCuisine>{place.cuisine}</PlaceCuisine></PlaceName> 
       <PlacePrice>{'$'.repeat(place.price)}</PlacePrice>
     </Place>

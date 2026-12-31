@@ -93,7 +93,7 @@ const PlaceMarker = ({ place }: { place: Place }) => {
       onClick={(): void => { handleClick(true); }}
     >
       <MarkerBackground $backgroundColor={markerStyle.backgroundColor}>
-        <FontAwesomeIcon icon={markerStyle.icon} fixedWidth />
+        <FontAwesomeIcon icon={markerStyle.icon} />
       </MarkerBackground>
       {isInfoWindowOpen && (
         <InfoWindow
