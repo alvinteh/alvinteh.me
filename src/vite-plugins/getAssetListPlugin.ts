@@ -1,26 +1,15 @@
-import { OutputAsset, OutputChunk, OutputOptions } from 'rollup';
+import type { Plugin } from 'vite';
 
-export default (exportVariableName: string, exportChunkName: string) => ({
+export default (exportVariableName: string, exportChunkName: string): Plugin => ({
     name: 'getAssetList',
-    generateBundle(_options: OutputOptions, bundle: Record<string, OutputAsset | OutputChunk>): void {
-        let chunkToModify: OutputChunk;
-        const allAssetFileNames: string[] = [];
-
-        Object.values(bundle).forEach((asset) => {
-            // eslint-disable-next-line @typescript-eslint/no-deprecated
-            if (asset.name === exportChunkName && asset.type === 'chunk') {
-              chunkToModify = asset;
-            }
-
-            allAssetFileNames.push(asset.fileName);
-        });
-
-        // @ts-expect-error We can ignore this linting issue as we do try to initialize chunkToModify
-        // eslint-disable-next-line @typescript-eslint/no-unnecessary-condition
-        if (!chunkToModify) {
+    generateBundle(_options, bundle): void {
+        const assets = Object.values(bundle);
+        const chunkToModify = assets.find((asset) => asset.type === 'chunk' && asset.name === exportChunkName);
+        if (chunkToModify?.type !== 'chunk') {
           throw new Error(`Could not find the chunk "${exportChunkName}".`);
         }
 
+        const allAssetFileNames = assets.map((asset) => asset.fileName);
         chunkToModify.code = `
           window.${exportVariableName} = ${JSON.stringify(allAssetFileNames)};
           

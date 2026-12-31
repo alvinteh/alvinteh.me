@@ -3,11 +3,13 @@ import react from '@vitejs/plugin-react-swc';
 import { createHtmlPlugin } from 'vite-plugin-html';
 import svgr from 'vite-plugin-svgr';
 
-import AssetPreloaderScriptCreator from './src/utils/server/AssetPreloaderScriptCreator';
-import getAssetListPlugin from './src/vite-plugins/getAssetListPlugin';
+import AssetPreloaderScriptCreator from './src/utils/server/AssetPreloaderScriptCreator.ts';
+import getAssetListPlugin from './src/vite-plugins/getAssetListPlugin.ts';
 
 export default defineConfig({
   build: {
+    // Keep the browser targets from Vite 6.
+    target: ['es2020', 'edge88', 'firefox78', 'chrome87', 'safari14'],
     assetsInlineLimit: 256,
   },
   plugins: [
